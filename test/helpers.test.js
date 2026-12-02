@@ -74,3 +74,10 @@ test('sitemapXml lists full URLs', () => {
   assert.match(xml, /<loc>https:\/\/lomtom3\.github\.io\/from-sparks-catio\/<\/loc>/);
   assert.match(xml, /<loc>https:\/\/lomtom3\.github\.io\/from-sparks-catio\/catios\/<\/loc>/);
 });
+test('fixInternalLinks adds the base path to site links in diary entries', () => {
+  assert.strictEqual(
+    h.fixInternalLinks('<a href="/what-makes-a-good-catio/">x</a> <a href="https://x.com/">y</a>', '/from-sparks-catio'),
+    '<a href="/from-sparks-catio/what-makes-a-good-catio/">x</a> <a href="https://x.com/">y</a>'
+  );
+  assert.strictEqual(h.fixInternalLinks('<a href="/design/">x</a>', ''), '<a href="/design/">x</a>');
+});

@@ -44,13 +44,14 @@ function build() {
     fs.readdirSync(pagesDir).filter(f => f.endsWith('.html')).forEach(f => pages.push('pages/' + f));
   }
   pages.forEach(tpl => {
-    const html = env.render(tpl, { page: path.basename(tpl, '.html') });
+    const pagePath = tpl === 'index.html' ? '/' : tpl === '404.html' ? '/404.html' : '/' + path.basename(tpl, '.html') + '/';
+    const html = env.render(tpl, { page: path.basename(tpl, '.html'), pagePath });
     write(path.join(OUT, h.pageOutputPath(tpl)), h.tbcify(html));
   });
 
   if (fs.existsSync(path.join(ROOT, 'templates', 'diary-entry.html'))) {
     diary.forEach(entry => {
-      const html = env.render('diary-entry.html', { page: 'diary', entry: { ...entry, html: h.fixImagePaths(entry.html, BASE) } });
+      const html = env.render('diary-entry.html', { page: 'diary', entry: { ...entry, html: h.fixInternalLinks(h.fixImagePaths(entry.html, BASE), BASE) }, pagePath: '/diary/' + entry.slug + '/' });
       write(path.join(OUT, 'diary', entry.slug, 'index.html'), html);
     });
   }

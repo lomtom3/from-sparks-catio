@@ -1,0 +1,19 @@
+// components/_article.scss — long-form guide pages
+.article {
+    max-width: 780px;
+
+    h2 { font-size: $font-small; margin-top: 40px; }
+    h3 { font-size: 20px; margin: 24px 0 6px; }
+    p, li { font-size: 17px; }
+
+    &__contents {
+        background: $garden-light;
+        border-left: 4px solid $timber;
+        padding: 14px 20px;
+        margin-bottom: 8px;
+
+        ul { margin: 6px 0 0; padding-left: 18px; }
+    }
+
+    &__links li { margin-bottom: 6px; }
+}

@@ -6,12 +6,16 @@
     <title>{% if title %}{{ title }} | {% endif %}{{ site.name }} — {{ site.strapline }}</title>
     <meta name="description" content="{{ description or site.description }}">
     <meta name="theme-color" content="#2f4a3a">
+    <link rel="canonical" href="{{ siteUrl }}{{ pagePath }}">
+    <meta property="og:url" content="{{ siteUrl }}{{ pagePath }}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="{{ site.name }}">
     <meta property="og:title" content="{% if title %}{{ title }} | {% endif %}{{ site.name }}">
     <meta property="og:description" content="{{ description or site.description }}">
     <link rel="icon" href="{{ url('/images/favicon.svg') }}" type="image/svg+xml">
     <link rel="stylesheet" href="{{ url('/dist/css/styles.css') }}">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":{{ site.name | dump | safe }},"description":{{ site.description | dump | safe }},"url":{{ (siteUrl + '/') | dump | safe }},"email":{{ site.email | dump | safe }}}</script>
+    {% block head %}{% endblock %}
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>

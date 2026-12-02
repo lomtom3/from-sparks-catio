@@ -1,0 +1,111 @@
+{% extends '_layout.html' %}
+{% set title = 'What makes a good catio or aviary?' %}
+{% set description = 'A practical guide to what makes a good catio or aviary: safety, space, shelter, access, enrichment, the right mesh and where to put it — with links to expert advice.' %}
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What makes a good catio?", "acceptedAnswer": {"@type": "Answer", "text": "A good catio is fully enclosed including the top, strongly built with mesh fixed securely, connected to the house so the cat can choose to come and go, and furnished with shelves, hiding places, shelter from sun and rain, water and cat-safe plants."}},
+    {"@type": "Question", "name": "How big should an aviary be?", "acceptedAnswer": {"@type": "Answer", "text": "The RSPCA advises that an aviary's height, width and depth should each be at least four times the wingspan of the largest bird, adding about 20% more space for each extra bird."}},
+    {"@type": "Question", "name": "What mesh should an aviary use?", "acceptedAnswer": {"@type": "Answer", "text": "Galvanised welded mesh of at least 16 gauge is commonly recommended, with the hole size chosen to suit the birds kept. Light chicken wire is not suitable for birds that chew."}}
+  ]
+}
+</script>
+{% endblock %}
+{% block content %}
+{% set banner_small = true %}{% set banner_label = 'Guide' %}
+{% set banner_title = 'What makes a good catio or aviary?' %}
+{% set banner_intro = 'The things that matter most — whether you buy from us, someone else, or build your own.' %}
+{% include 'components/_banner.html' %}
+
+<section class="section">
+    <div class="container article">
+        <nav class="article__contents" aria-label="On this page">
+            <strong>On this page</strong>
+            <ul>
+                <li><a href="#catio">A good catio</a></li>
+                <li><a href="#aviary">A good aviary</a></li>
+                <li><a href="#both">For both</a></li>
+                <li><a href="#further">Further reading and videos</a></li>
+            </ul>
+        </nav>
+
+        <h2 id="catio">What makes a good catio?</h2>
+        <p>A catio gives a cat fresh air, sunshine, smells and things to watch, without the risks of roaming. UK animal charities point out it isn't quite the same as free outdoor access — so the aim is to make it as rich and as comfortable as possible.</p>
+
+        <h3>1. Safe and escape-proof — including the top</h3>
+        <p>Cats climb, so a catio needs a closed top as well as walls. The frame should be strong, the mesh fixed firmly all the way round, and there should be no gaps at the base, corners or door. The same build keeps foxes and other cats out.</p>
+
+        <h3>2. Access from the house — and a choice</h3>
+        <p>The best catios join the house through a window, door or cat flap, so the cat can come and go when it likes. Cats Protection notes that a cat who can't choose may feel trapped. Many cats prefer a raised entrance, such as through a window, rather than one at ground level.</p>
+
+        <h3>3. Height, not just floor space</h3>
+        <p>Cats use height more than floor area. Shelves, platforms, ramps and bridges at different levels make even a small catio feel bigger and give cats a lookout.</p>
+
+        <h3>4. Shelter from sun, wind and rain</h3>
+        <p>Part of the roof and walls should be covered so there's always a dry, shady spot. A fully open catio can be too hot in summer and empty all winter.</p>
+
+        <h3>5. Places to hide and rest</h3>
+        <p>A covered box or hammock gives a cat somewhere to retreat if something outside worries it.</p>
+
+        <h3>6. Things to do</h3>
+        <p>Scratching posts, cat grass and cat-safe plants add interest. Always check a plant isn't toxic to cats before adding it. Fresh water is a must, and a litter tray helps for longer stays.</p>
+
+        <h3>7. The right spot</h3>
+        <p>Choose a place with a view, out of the way of dogs and neighbours' cats, and with some sun and some shade during the day.</p>
+
+        <p><a class="button" href="{{ url('/design/') }}">Design a catio in 3D</a></p>
+
+        <h2 id="aviary">What makes a good aviary?</h2>
+
+        <h3>1. Room to fly</h3>
+        <p>The RSPCA's guidance is that an aviary's height, width and depth should each be at least four times the wingspan of the largest bird, with about 20% more space for each extra bird. Bigger is almost always better.</p>
+
+        <h3>2. A properly sheltered section</h3>
+        <p>Birds need somewhere out of the wind, rain and sun. A common rule of thumb is to cover at least a third of the aviary with solid roof and walls, running round the back and sides, plus nest boxes for warmth.</p>
+
+        <h3>3. The right mesh</h3>
+        <p>Use galvanised welded mesh of at least 16 gauge, with holes small enough for your birds. Light chicken wire can be chewed by bigger birds and isn't strong enough against predators.</p>
+
+        <h3>4. A safety porch</h3>
+        <p>A small double-door entrance means you can step in to feed and clean without birds escaping past you.</p>
+
+        <h3>5. Vermin-proofing</h3>
+        <p>A solid base or a dig-proof mesh skirt stops rats and other animals tunnelling in, and keeps food clean.</p>
+
+        <h3>6. Location</h3>
+        <p>Avoid overhanging trees, where wild birds can foul the roof, and security lights that shine in at night and disturb sleep. Shelter from cold winds and strong sun matters too.</p>
+
+        <h3>7. Perches and furnishings</h3>
+        <p>Perches of different sizes at different heights, plus feeding and bathing spots, let birds behave naturally.</p>
+
+        <p><a class="button" href="{{ url('/design/') }}">Design an aviary in 3D</a></p>
+
+        <h2 id="both">For both</h2>
+        <ul>
+            <li><strong>Pet-safe materials</strong> — timber treatments and paints should be safe for animals that may lick or chew them. {{ '[[c:Our own timber and treatment choice is still being confirmed.]]' | tbc }}</li>
+            <li><strong>Built to last outdoors</strong> — good timber, galvanised fixings and a roof that sheds water.</li>
+            <li><strong>Room to grow</strong> — a modular design can be extended later. See our <a href="{{ url('/building-types/') }}">building types</a>.</li>
+            <li><strong>Planning and neighbours</strong> — most garden enclosures don't need planning permission if they stay within height limits. See our <a href="{{ url('/guides/') }}">planning guidance</a>.</li>
+        </ul>
+
+        <h2 id="further">Further reading and videos</h2>
+        <p>These organisations explain it in more detail. They aren't connected to us.</p>
+        <ul class="article__links">
+            <li><a href="https://www.cats.org.uk/cats-blog/are-catios-good-for-cats" rel="noopener" target="_blank">Cats Protection — Are catios good for cats?</a></li>
+            <li><a href="https://pdsa.org.uk/what-we-do/blog/should-you-build-a-catio-for-your-cat" rel="noopener" target="_blank">PDSA — Should you build a catio for your cat?</a></li>
+            <li><a href="https://www.bluecross.org.uk/advice/indoor-cats" rel="noopener" target="_blank">Blue Cross — Indoor cats</a></li>
+            <li><a href="https://www.rspcansw.org.au/wp-content/uploads/2026/03/2026_KCSAH-cat-enclosures.pdf" rel="noopener" target="_blank">RSPCA NSW — Cat enclosures guide (PDF)</a></li>
+            <li><a href="https://rspca.org.uk/adviceandwelfare/pets/birds/environment" rel="noopener" target="_blank">RSPCA — Giving your bird a good place to live</a></li>
+            <li><a href="https://www.omlet.co.uk/guide/finches_and_canaries/aviaries_and_bird_rooms/aviary_design/" rel="noopener" target="_blank">Omlet — Aviary design for finches and canaries</a></li>
+            <li><a href="https://kb.rspca.org.au/knowledge-base/what-kind-of-enclosure-does-my-bird-need/" rel="noopener" target="_blank">RSPCA Knowledgebase — What kind of enclosure does my bird need?</a></li>
+            <li><a href="https://catiospaces.com/catios-cat-enclosures/videos/catio-life/" rel="noopener" target="_blank">Video: Catio Life — a tour of real catios</a></li>
+            <li><a href="https://www.kinship.com/video/how-to-build-a-catio-diy" rel="noopener" target="_blank">Video: How to build a catio (Kinship)</a></li>
+        </ul>
+    </div>
+</section>
+
+{% include 'components/_cta.html' %}
+{% endblock %}
