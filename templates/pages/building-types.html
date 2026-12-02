@@ -1,0 +1,61 @@
+{% extends '_layout.html' %}
+{% set title = 'Building types' %}
+{% set description = 'How our catios and aviaries are built: lean-to, pitched and freestanding buildings and tunnels, all from one modular panel system.' %}
+{% block content %}
+{% set banner_small = true %}{% set banner_label = 'Building types' %}
+{% set banner_title = 'Four ways to build, one panel system' %}
+{% set banner_intro = 'Every catio and aviary is one of these building types, made from the same timber and mesh panels.' %}
+{% include 'components/_banner.html' %}
+
+<section class="section">
+    <div class="container">
+        <div class="section__intro">
+            <h2>Sized to waste as little as possible</h2>
+            <p>The panels are sized around the lengths timber and mesh are sold in, so almost nothing is cut off and thrown away.</p>
+        </div>
+        <ul class="features">
+            <li class="features__item"><div class="features__title">1200 mm panels</div><p class="features__text">The same width as a standard roll of welded mesh, and exactly half a standard 2.4 m length of timber for the rails.</p></li>
+            <li class="features__item"><div class="features__title">1800 or 2400 mm tall</div><p class="features__text">Each upright is one whole standard length of timber — no cutting.</p></li>
+            <li class="features__item"><div class="features__title">400 mm tunnels</div><p class="features__text">One 1200 mm strip of mesh wraps the top and both sides exactly.</p></li>
+            <li class="features__item"><div class="features__title">Under 2.5 m high</div><p class="features__text">Tallest point kept to 2.4 m. {{ '[[c:Planning rules to be checked for each site]]' | tbc }}</p></li>
+        </ul>
+        <p class="drawing-note">{{ '[[c:All sizes on this page are examples based on standard lengths. Final sizes, timber sections and mesh to be confirmed.]]' | tbc }} Measurements are in millimetres.</p>
+    </div>
+</section>
+
+{% set types = [
+    { id: 'lean-to', name: 'Lean-to', drawing: 'components/drawings/_lean-to.html',
+      text: 'Built against a house wall, garage or fence, with the roof sloping away from the wall. The wall becomes the back, so it needs fewer panels — and it can connect straight to a window, door or cat flap.',
+      uses: 'Lean-to catios, window boxes, sheltered aviary sections' },
+    { id: 'pitched', name: 'Pitched', drawing: 'components/drawings/_pitched.html',
+      text: 'A standalone building with a ridged roof, like a small greenhouse with mesh instead of glass. The ridge gives extra headroom down the middle and sheds rain from both sides.',
+      uses: 'Walk-in catios, walk-in aviaries, garden features' },
+    { id: 'freestanding', name: 'Freestanding', drawing: 'components/drawings/_freestanding.html',
+      text: 'Four walls standing on their own anywhere in the garden, with a single-slope roof. The simplest standalone shape, and the easiest to extend by adding panels to one end.',
+      uses: 'Garden catios, aviaries, modular runs' },
+    { id: 'tunnels', name: 'Tunnels', drawing: 'components/drawings/_tunnels.html',
+      text: 'Mesh tunnels in standard modules with corner boxes, linking a cat flap or window to a catio, or one enclosure to another. Modules join end to end, so a route can be any length.',
+      uses: 'Connecting catios, routes along fences and walls' }
+] %}
+
+{% for t in types %}
+<section class="section{% if loop.index is odd %} section--tint{% endif %}" id="{{ t.id }}">
+    <div class="container">
+        <div class="building-type">
+            <div class="building-type__text">
+                <div class="label">Building type {{ loop.index }}</div>
+                <h2>{{ t.name }}</h2>
+                <p>{{ t.text }}</p>
+                <p><strong>Used for:</strong> {{ t.uses }}</p>
+            </div>
+            <figure class="drawing">
+                {% include t.drawing %}
+                <figcaption class="drawing__caption">{{ t.name }} — example sizes, not to scale. {{ '[[c:Concept drawing]]' | tbc }}</figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+{% endfor %}
+
+{% include 'components/_cta.html' %}
+{% endblock %}

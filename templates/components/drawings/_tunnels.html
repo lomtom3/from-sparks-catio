@@ -1,0 +1,29 @@
+{% set did = 'tunnel' %}
+<svg viewBox="0 0 860 300" role="img" aria-labelledby="t-tunnel">
+    <title id="t-tunnel">Cat tunnel modules: side view and cross-section, example sizes</title>
+    {% include 'components/drawings/_defs.html' %}
+    <!-- SIDE VIEW (1px = 5mm) -->
+    <rect x="20" y="40" width="30" height="160" fill="url(#wall-tunnel)"/>
+    <text x="20" y="32" class="drawing__note">Wall / cat flap</text>
+    <rect x="50" y="110" width="240" height="80" fill="url(#mesh-tunnel)" class="drawing__frame"/>
+    <rect x="290" y="110" width="240" height="80" fill="url(#mesh-tunnel)" class="drawing__frame"/>
+    <rect x="530" y="110" width="80" height="80" fill="url(#mesh-tunnel)" class="drawing__frame drawing__frame--corner"/>
+    <text x="570" y="100" class="drawing__note" text-anchor="middle">Corner box</text>
+    <line x1="10" y1="190" x2="630" y2="190" class="drawing__ground"/>
+    <line x1="50" y1="215" x2="290" y2="215" class="drawing__dim" marker-start="url(#arrow-tunnel)" marker-end="url(#arrow-tunnel)"/>
+    <text x="170" y="232" class="drawing__dimtext" text-anchor="middle">1200 module</text>
+    <line x1="290" y1="215" x2="530" y2="215" class="drawing__dim" marker-start="url(#arrow-tunnel)" marker-end="url(#arrow-tunnel)"/>
+    <text x="410" y="232" class="drawing__dimtext" text-anchor="middle">1200 module</text>
+    <line x1="530" y1="215" x2="610" y2="215" class="drawing__dim" marker-start="url(#arrow-tunnel)" marker-end="url(#arrow-tunnel)"/>
+    <text x="570" y="232" class="drawing__dimtext" text-anchor="middle">400</text>
+    <text x="320" y="285" class="drawing__label" text-anchor="middle">Side view — modules join end to end</text>
+    <!-- CROSS-SECTION (1px = 2.5mm) -->
+    <rect x="700" y="60" width="140" height="140" fill="url(#mesh-tunnel)"/>
+    <path d="M700 200V60H840V200" class="drawing__frame drawing__frame--mesh"/>
+    <line x1="700" y1="200" x2="840" y2="200" class="drawing__frame drawing__frame--base"/>
+    <text x="770" y="52" class="drawing__note" text-anchor="middle">Mesh wraps 3 sides</text>
+    <text x="770" y="135" class="drawing__note" text-anchor="middle">Solid base</text>
+    <line x1="700" y1="225" x2="840" y2="225" class="drawing__dim" marker-start="url(#arrow-tunnel)" marker-end="url(#arrow-tunnel)"/>
+    <text x="770" y="242" class="drawing__dimtext" text-anchor="middle">400 × 400</text>
+    <text x="770" y="285" class="drawing__label" text-anchor="middle">Cross-section</text>
+</svg>

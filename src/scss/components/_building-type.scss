@@ -1,0 +1,94 @@
+// components/_building-type.scss
+.building-type {
+    display: grid;
+    gap: 28px;
+
+    @include respond-to(large) {
+        grid-template-columns: 1fr 2fr;
+        align-items: center;
+    }
+}
+
+.drawing-note {
+    margin-top: 24px;
+    font-size: 15px;
+}
+
+.drawing {
+    margin: 0;
+    background: #fff;
+    border: 1px solid #e3ddd2;
+    border-radius: 4px;
+    padding: 16px;
+
+    svg {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    &__frame {
+        fill-opacity: 1;
+        stroke: $timber-dark;
+        stroke-width: 3;
+        stroke-linejoin: round;
+
+        &--thin { stroke-width: 1.5; }
+        &--corner { stroke-dasharray: 6 3; }
+        &--mesh { fill: none; stroke-width: 4; }
+        &--base { stroke: $charcoal; stroke-width: 6; }
+    }
+
+    line.drawing__frame { fill: none; }
+
+    &__roof {
+        stroke: $garden;
+        stroke-width: 4;
+        stroke-linecap: round;
+    }
+
+    &__door {
+        fill: rgba(176, 122, 69, 0.12);
+        stroke: $timber;
+        stroke-width: 2;
+        stroke-dasharray: 5 3;
+    }
+
+    &__ground {
+        stroke: $charcoal;
+        stroke-width: 2;
+    }
+
+    &__dim {
+        stroke: $tbc-text;
+        stroke-width: 1.2;
+    }
+
+    &__arrow { fill: $tbc-text; }
+
+    &__dimtext {
+        fill: $tbc-text;
+        font-family: $font-body;
+        font-size: 13px;
+        font-weight: $font-semibold;
+    }
+
+    &__note {
+        fill: $charcoal;
+        font-family: $font-body;
+        font-size: 12px;
+    }
+
+    &__label {
+        fill: $charcoal;
+        font-family: $font-heading;
+        font-size: 15px;
+        font-weight: $font-semibold;
+    }
+
+    &__caption {
+        margin-top: 10px;
+        font-size: 14px;
+        color: #555;
+    }
+}

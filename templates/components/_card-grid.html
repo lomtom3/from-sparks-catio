@@ -5,6 +5,7 @@
         <div class="card-grid__visual">{{ card.visual or 'Concept drawing to come' }}</div>
         <h3 class="card-grid__title">{{ card.title }}</h3>
         <p class="card-grid__text">{{ card.text | tbc }}</p>
+        {% if card.meta %}<p class="card-grid__meta">{{ card.meta | tbc }}</p>{% endif %}
         {% if card.href %}<a class="card-grid__link" href="{{ url(card.href) }}">{{ card.linkText or 'Find out more' }} &rarr;</a>{% endif %}
     </article>
     {% endfor %}

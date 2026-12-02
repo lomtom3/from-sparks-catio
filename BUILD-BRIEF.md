@@ -54,6 +54,7 @@ Until launch it's a "follow the build" site. At launch it becomes the company we
 | Home | `/` | What we make, standard features, ranges, made to measure, latest diary entry, enquiry button |
 | Catios | `/catios/` | Window box, Lean-to, Freestanding walk-in, Modular with tunnels, Bespoke |
 | Aviaries | `/aviaries/` | Walk-in, With shelter + safety porch, Panels, Bespoke |
+| Building types | `/building-types/` | Lean-to, pitched, freestanding, tunnels — concept drawings (in code) with example sizes based on standard lengths (added 2026-12-02) |
 | How it works | `/how-it-works/` | Modular panel system; enquiry > photos & measurements > sketch > quote > build > install |
 | Options & accessories | `/options/` | Finishes, roof covers, shelves, ramps, tunnels, timber choice |
 | Build diary | `/diary/` + `/diary/<entry>/` | Workshop setup, first build, progress |

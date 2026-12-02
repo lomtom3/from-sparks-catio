@@ -14,12 +14,22 @@
             <p>{{ '[[c:Mesh sizes for different birds, sizes and prices to be confirmed]]' | tbc }}</p>
         </div>
         {% set cards = [
-            { id: 'walk-in', title: 'Walk-in aviary', visual: 'Walk-in', text: 'A full-height flight you can step into for feeding and cleaning.' },
-            { id: 'sheltered', title: 'With shelter & safety porch', visual: 'Shelter + porch', text: 'A covered section to keep birds dry, and a safety porch so birds can\'t escape when the door opens.' },
-            { id: 'panels', title: 'Aviary panels', visual: 'Panels', text: 'Individual timber and mesh panels for building or extending your own layout.' },
-            { id: 'bespoke', title: 'Bespoke', visual: 'Bespoke', text: 'Designed around your birds and your space.', href: '/how-it-works/', linkText: 'How bespoke works' }
+            { id: 'walk-in', title: 'Walk-in aviary', visual: 'Walk-in', meta: 'Building type: pitched or freestanding · Example size: [[c:2400 × 3600 mm]]', text: 'A full-height flight you can step into for feeding and cleaning.' },
+            { id: 'sheltered', title: 'With shelter & safety porch', visual: 'Shelter + porch', meta: 'Shelter: [[c:solid roof and back over one bay]] · Porch: [[c:1200 × 1200 mm]]', text: 'A covered section to keep birds dry, and a safety porch so birds can\'t escape when the door opens.' },
+            { id: 'panels', title: 'Aviary panels', visual: 'Panels', meta: 'Panel: [[c:1200 × 1800 or 1200 × 2400 mm]]', text: 'Individual timber and mesh panels for building or extending your own layout.' },
+            { id: 'bespoke', title: 'Bespoke', visual: 'Bespoke', meta: 'Mesh chosen to suit your birds [[c:— sizes to be confirmed]]', text: 'Designed around your birds and your space.', href: '/how-it-works/', linkText: 'How bespoke works' }
         ] %}
         {% include 'components/_card-grid.html' %}
+    </div>
+</section>
+
+<section class="section section--tint">
+    <div class="container">
+        <div class="section__intro">
+            <h2>How they're built</h2>
+            <p>Aviaries use the same lean-to, pitched and freestanding building types as our catios.</p>
+            <a class="button" href="{{ url('/building-types/') }}">See the building types</a>
+        </div>
     </div>
 </section>
 

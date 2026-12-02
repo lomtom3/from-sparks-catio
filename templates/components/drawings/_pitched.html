@@ -1,0 +1,29 @@
+{% set did = 'pitched' %}
+<svg viewBox="0 0 800 370" role="img" aria-labelledby="t-pitched">
+    <title id="t-pitched">Pitched catio or aviary: gable end and side view, example sizes</title>
+    {% include 'components/drawings/_defs.html' %}
+    <!-- GABLE END (1px = 10mm) -->
+    <polygon points="60,300 60,120 180,60 300,120 300,300" fill="url(#mesh-pitched)" class="drawing__frame"/>
+    <line x1="60" y1="120" x2="300" y2="120" class="drawing__frame drawing__frame--thin"/>
+    <line x1="180" y1="120" x2="180" y2="300" class="drawing__frame"/>
+    <line x1="40" y1="130" x2="180" y2="56" class="drawing__roof"/><line x1="180" y1="56" x2="320" y2="130" class="drawing__roof"/>
+    <rect x="85" y="140" width="70" height="160" class="drawing__door"/>
+    <text x="120" y="225" class="drawing__note" text-anchor="middle">Door</text>
+    <line x1="20" y1="300" x2="340" y2="300" class="drawing__ground"/>
+    <line x1="60" y1="325" x2="300" y2="325" class="drawing__dim" marker-start="url(#arrow-pitched)" marker-end="url(#arrow-pitched)"/>
+    <text x="180" y="342" class="drawing__dimtext" text-anchor="middle">2400 (2 × 1200 panels)</text>
+    <line x1="44" y1="120" x2="44" y2="300" class="drawing__dim" marker-start="url(#arrow-pitched)" marker-end="url(#arrow-pitched)"/>
+    <text x="40" y="214" class="drawing__dimtext" text-anchor="end">1800</text>
+    <line x1="330" y1="60" x2="330" y2="300" class="drawing__dim" marker-start="url(#arrow-pitched)" marker-end="url(#arrow-pitched)"/>
+    <text x="335" y="184" class="drawing__dimtext">2400 to ridge</text>
+    <text x="180" y="365" class="drawing__label" text-anchor="middle">Gable end</text>
+    <!-- SIDE VIEW -->
+    <rect x="410" y="60" width="360" height="60" fill="url(#mesh-pitched)" class="drawing__frame drawing__frame--thin"/>
+    <rect x="410" y="120" width="360" height="180" fill="url(#mesh-pitched)" class="drawing__frame"/>
+    <line x1="530" y1="120" x2="530" y2="300" class="drawing__frame"/><line x1="650" y1="120" x2="650" y2="300" class="drawing__frame"/>
+    <line x1="410" y1="60" x2="770" y2="60" class="drawing__roof"/>
+    <line x1="390" y1="300" x2="790" y2="300" class="drawing__ground"/>
+    <line x1="410" y1="325" x2="770" y2="325" class="drawing__dim" marker-start="url(#arrow-pitched)" marker-end="url(#arrow-pitched)"/>
+    <text x="590" y="342" class="drawing__dimtext" text-anchor="middle">3600 (3 × 1200 panels)</text>
+    <text x="590" y="365" class="drawing__label" text-anchor="middle">Side view</text>
+</svg>

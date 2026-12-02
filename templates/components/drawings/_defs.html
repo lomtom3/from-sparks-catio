@@ -1,0 +1,14 @@
+{# Shared SVG defs — call with: {% set did = 'unique-id' %}{% include 'components/drawings/_defs.html' %} #}
+<defs>
+    <pattern id="mesh-{{ did }}" width="8" height="8" patternUnits="userSpaceOnUse">
+        <rect width="8" height="8" fill="#ffffff"/>
+        <path d="M0 0H8M0 0V8" stroke="#8a8f8c" stroke-width="0.6"/>
+    </pattern>
+    <pattern id="wall-{{ did }}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="10" height="10" fill="#e9e4da"/>
+        <path d="M0 0V10" stroke="#c9c1b3" stroke-width="2"/>
+    </pattern>
+    <marker id="arrow-{{ did }}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" class="drawing__arrow"/>
+    </marker>
+</defs>
