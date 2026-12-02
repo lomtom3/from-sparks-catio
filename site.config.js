@@ -3,6 +3,8 @@ module.exports = {
   name: 'From Sparks',
   strapline: 'Bespoke timber catios & aviaries',
   email: 'tsjprints+catio@gmail.com',
+  origin: 'https://lomtom3.github.io',
+  description: 'Bespoke timber catios and aviaries, made to fit your home and garden from one modular panel system.',
   launch: '[[c:Coming 2027]]',
   nav: [
     { title: 'Home', href: '/', key: 'index' },

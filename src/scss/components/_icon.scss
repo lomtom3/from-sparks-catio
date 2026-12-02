@@ -1,0 +1,24 @@
+// components/_icon.scss — line drawings on cards
+.icon {
+    width: 100%;
+    max-width: 220px;
+    height: 100%;
+
+    &__frame { fill: none; stroke: $timber-dark; stroke-width: 3; stroke-linejoin: round; }
+    &__frame--thin { stroke-width: 1.5; }
+    &__mesh { fill: #fff; stroke: none; }
+    &__roof { fill: none; stroke: $garden; stroke-width: 4; stroke-linecap: round; }
+    &__wall { fill: #e9e4da; stroke: #c9c1b3; stroke-width: 1.5; }
+    &__line { fill: #fff; stroke: $mesh; stroke-width: 1.5; }
+    &__door { fill: rgba(176, 122, 69, 0.15); stroke: $timber; stroke-width: 1.5; stroke-dasharray: 4 2; }
+    &__solid { fill: $garden; opacity: 0.8; }
+    &__dim { stroke: $tbc-text; stroke-width: 1.5; stroke-dasharray: 3 2; }
+    &__bird { fill: $timber-dark; stroke: $timber-dark; stroke-width: 1.5; }
+    &__timber { fill: #d9b48a; stroke: $timber-dark; stroke-width: 1.5; }
+    &__shelf { stroke: $timber; stroke-width: 6; stroke-linecap: round; }
+    &__plant { fill: none; stroke: $garden; stroke-width: 3; stroke-linecap: round; }
+    &__swatch { stroke: $charcoal; stroke-width: 1; }
+    &__swatch--1 { fill: #d9b48a; }
+    &__swatch--2 { fill: $garden; }
+    &__swatch--3 { fill: #6b7b8c; }
+}

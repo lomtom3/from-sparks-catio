@@ -1,0 +1,9 @@
+{% extends '_layout.html' %}
+{% set title = 'Page not found' %}
+{% block content %}
+{% set banner_small = true %}{% set banner_label = '404' %}
+{% set banner_title = 'This page has wandered off' %}
+{% set banner_intro = 'Like a cat without a catio. Try one of these instead:' %}
+{% set banner_actions = [{ text: 'Home', href: '/' }, { text: 'Catios', href: '/catios/', style: 'outline' }, { text: 'Build diary', href: '/diary/', style: 'outline' }] %}
+{% include 'components/_banner.html' %}
+{% endblock %}

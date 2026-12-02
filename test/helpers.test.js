@@ -66,3 +66,11 @@ test('fixImagePaths points diary images at /images under the base', () => {
   );
   assert.strictEqual(h.fixImagePaths('<img src="https://x.com/a.jpg">', ''), '<img src="https://x.com/a.jpg">');
 });
+test('pageOutputPath keeps 404.html at the root for GitHub Pages', () => {
+  assert.strictEqual(h.pageOutputPath('404.html'), '404.html');
+});
+test('sitemapXml lists full URLs', () => {
+  const xml = h.sitemapXml('https://lomtom3.github.io/from-sparks-catio', ['/', '/catios/']);
+  assert.match(xml, /<loc>https:\/\/lomtom3\.github\.io\/from-sparks-catio\/<\/loc>/);
+  assert.match(xml, /<loc>https:\/\/lomtom3\.github\.io\/from-sparks-catio\/catios\/<\/loc>/);
+});

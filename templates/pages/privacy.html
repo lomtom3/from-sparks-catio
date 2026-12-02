@@ -1,0 +1,19 @@
+{% extends '_layout.html' %}
+{% set title = 'Privacy' %}
+{% block content %}
+{% set banner_small = true %}{% set banner_label = 'Privacy' %}
+{% set banner_title = 'Privacy' %}
+{% include 'components/_banner.html' %}
+<section class="section">
+    <div class="container">
+        <div class="section__intro">
+            <h2>This website</h2>
+            <p>This website does not use cookies, tracking or analytics, and does not collect any information when you browse it.</p>
+            <h2>When you email us</h2>
+            <p>If you email an enquiry, we use your name, contact details, photos and measurements only to reply and to design and quote for your catio or aviary. We don't share them with anyone else or use them for marketing. {{ '[[c:How long enquiries are kept, and who to contact about your data, to be confirmed]]' | tbc }}</p>
+            <h2>Who we are</h2>
+            <p>{{ '[[c:Business name, owner name and address to be confirmed before launch]]' | tbc }} · <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+        </div>
+    </div>
+</section>
+{% endblock %}

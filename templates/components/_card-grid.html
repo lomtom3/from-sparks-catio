@@ -2,7 +2,7 @@
 <div class="card-grid">
     {% for card in cards %}
     <article class="card-grid__card"{% if card.id %} id="{{ card.id }}"{% endif %}>
-        <div class="card-grid__visual">{{ card.visual or 'Concept drawing to come' }}</div>
+        <div class="card-grid__visual">{% set icon = card.icon %}{% include 'components/_icon.html' %}</div>
         <h3 class="card-grid__title">{{ card.title }}</h3>
         <p class="card-grid__text">{{ card.text | tbc }}</p>
         {% if card.meta %}<p class="card-grid__meta">{{ card.meta | tbc }}</p>{% endif %}

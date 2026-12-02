@@ -34,9 +34,11 @@ function build() {
   env.addGlobal('site', site);
   env.addGlobal('diary', diary);
   env.addGlobal('year', new Date().getFullYear());
+  env.addGlobal('siteUrl', site.origin + BASE);
   env.addFilter('tbc', s => new nunjucks.runtime.SafeString(h.tbcify(s)));
 
   const pages = ['index.html'];
+  if (fs.existsSync(path.join(ROOT, 'templates', '404.html'))) pages.push('404.html');
   const pagesDir = path.join(ROOT, 'templates', 'pages');
   if (fs.existsSync(pagesDir)) {
     fs.readdirSync(pagesDir).filter(f => f.endsWith('.html')).forEach(f => pages.push('pages/' + f));
@@ -61,6 +63,13 @@ function build() {
   copyDir(path.join(ROOT, 'src', 'js'), path.join(OUT, 'dist', 'js'));
   copyDir(path.join(ROOT, 'src', 'images'), path.join(OUT, 'images'));
   write(path.join(OUT, '.nojekyll'), '');
+
+  // sitemap.xml + robots.txt
+  const siteUrl = site.origin + BASE;
+  const paths = pages.filter(p => p !== '404.html').map(p => p === 'index.html' ? '/' : '/' + path.basename(p, '.html') + '/')
+    .concat(diary.map(e => '/diary/' + e.slug + '/'));
+  write(path.join(OUT, 'sitemap.xml'), h.sitemapXml(siteUrl, paths));
+  write(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`);
   console.log(`Built ${pages.length} pages + ${diary.length} diary entries into web/ (base: "${BASE || '/'}")`);
 }
 

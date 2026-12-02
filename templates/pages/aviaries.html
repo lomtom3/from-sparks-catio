@@ -14,10 +14,10 @@
             <p>{{ '[[c:Mesh sizes for different birds, sizes and prices to be confirmed]]' | tbc }}</p>
         </div>
         {% set cards = [
-            { id: 'walk-in', title: 'Walk-in aviary', visual: 'Walk-in', meta: 'Building type: pitched or freestanding · Example size: [[c:2400 × 3600 mm]]', text: 'A full-height flight you can step into for feeding and cleaning.' },
-            { id: 'sheltered', title: 'With shelter & safety porch', visual: 'Shelter + porch', meta: 'Shelter: [[c:solid roof and back over one bay]] · Porch: [[c:1200 × 1200 mm]]', text: 'A covered section to keep birds dry, and a safety porch so birds can\'t escape when the door opens.' },
-            { id: 'panels', title: 'Aviary panels', visual: 'Panels', meta: 'Panel: [[c:1200 × 1800 or 1200 × 2400 mm]]', text: 'Individual timber and mesh panels for building or extending your own layout.' },
-            { id: 'bespoke', title: 'Bespoke', visual: 'Bespoke', meta: 'Mesh chosen to suit your birds [[c:— sizes to be confirmed]]', text: 'Designed around your birds and your space.', href: '/how-it-works/', linkText: 'How bespoke works' }
+            { id: 'walk-in', title: 'Walk-in aviary', icon: 'aviary', meta: 'Building type: pitched or freestanding · Example size: [[c:2400 × 3600 mm]]', text: 'A full-height flight you can step into for feeding and cleaning.' , href: '/building-types/#pitched', linkText: 'See the drawings' },
+            { id: 'sheltered', title: 'With shelter & safety porch', icon: 'porch', meta: 'Shelter: [[c:solid roof and back over one bay]] · Porch: [[c:1200 × 1200 mm]]', text: 'A covered section to keep birds dry, and a safety porch so birds can\'t escape when the door opens.' , href: '/building-types/#lean-to', linkText: 'See the drawings' },
+            { id: 'panels', title: 'Aviary panels', icon: 'panel', meta: 'Panel: [[c:1200 × 1800 or 1200 × 2400 mm]]', text: 'Individual timber and mesh panels for building or extending your own layout.' , href: '/building-types/', linkText: 'How the panels work' },
+            { id: 'bespoke', title: 'Bespoke', icon: 'bespoke', meta: 'Mesh chosen to suit your birds [[c:— sizes to be confirmed]]', text: 'Designed around your birds and your space.', href: '/how-it-works/', linkText: 'How bespoke works' }
         ] %}
         {% include 'components/_card-grid.html' %}
     </div>
