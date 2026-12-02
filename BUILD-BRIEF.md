@@ -26,7 +26,7 @@ Until launch it's a "follow the build" site. At launch it becomes the company we
 - Be ready to showcase and document the first catio build next year.
 
 ## Non-goals (for now)
-- No business plan, pricing or competitor information on the site.
+- No business plan or competitor information on the site. (Updated 2026-12-02: estimated prices ARE allowed in the Design yours builder, with an 'estimate only, subject to official quote' disclaimer. Prices live in src/js/designer-prices.js.)
 - No online shop, payments or quote calculator.
 - No login or admin area.
 
@@ -55,6 +55,7 @@ Until launch it's a "follow the build" site. At launch it becomes the company we
 | Catios | `/catios/` | Window box, Lean-to, Freestanding walk-in, Modular with tunnels, Bespoke |
 | Aviaries | `/aviaries/` | Walk-in, With shelter + safety porch, Panels, Bespoke |
 | Building types | `/building-types/` | Lean-to, pitched, freestanding, tunnels — concept drawings (in code) with example sizes based on standard lengths (added 2026-12-02) |
+| Design yours | `/design/` | 3D builder: product, building type, width/depth, door, build options, extras. 1200 mm panels + one bespoke panel (>= 300 mm) or a timber infill strip (< 300 mm). Every mesh panel priced as a full panel + basic cost + fitting; extras on top. Disclaimer: estimate only, subject to official quote. (added 2026-12-02) |
 | How it works | `/how-it-works/` | Modular panel system; enquiry > photos & measurements > sketch > quote > build > install |
 | Options & accessories | `/options/` | Finishes, roof covers, shelves, ramps, tunnels, timber choice |
 | Build diary | `/diary/` + `/diary/<entry>/` | Workshop setup, first build, progress |

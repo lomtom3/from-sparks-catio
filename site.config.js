@@ -11,6 +11,7 @@ module.exports = {
     { title: 'Catios', href: '/catios/', key: 'catios' },
     { title: 'Aviaries', href: '/aviaries/', key: 'aviaries' },
     { title: 'Building types', href: '/building-types/', key: 'building-types' },
+    { title: 'Design yours', href: '/design/', key: 'design' },
     { title: 'How it works', href: '/how-it-works/', key: 'how-it-works' },
     { title: 'Options', href: '/options/', key: 'options' },
     { title: 'Build diary', href: '/diary/', key: 'diary' },

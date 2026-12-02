@@ -62,6 +62,13 @@ function build() {
   }
   copyDir(path.join(ROOT, 'src', 'js'), path.join(OUT, 'dist', 'js'));
   copyDir(path.join(ROOT, 'src', 'images'), path.join(OUT, 'images'));
+  // 3D library for the Design yours page, served from the site itself (no CDN)
+  const three = path.join(ROOT, 'node_modules', 'three');
+  if (fs.existsSync(three)) {
+    fs.mkdirSync(path.join(OUT, 'dist', 'vendor'), { recursive: true });
+    fs.copyFileSync(path.join(three, 'build', 'three.module.min.js'), path.join(OUT, 'dist', 'vendor', 'three.module.min.js'));
+    fs.copyFileSync(path.join(three, 'examples', 'jsm', 'controls', 'OrbitControls.js'), path.join(OUT, 'dist', 'vendor', 'OrbitControls.js'));
+  }
   write(path.join(OUT, '.nojekyll'), '');
 
   // sitemap.xml + robots.txt
