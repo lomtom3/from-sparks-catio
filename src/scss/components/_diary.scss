@@ -1,0 +1,52 @@
+// components/_diary.scss
+.diary-list {
+    display: grid;
+    gap: 20px;
+    max-width: 820px;
+
+    &__item {
+        display: grid;
+        gap: 16px;
+        background: #fff;
+        border: 1px solid #e3ddd2;
+        border-left: 4px solid $timber;
+        border-radius: 4px;
+        padding: 20px;
+
+        @include respond-to(medium) {
+            grid-template-columns: 200px 1fr;
+
+            &:not(:has(img)) { grid-template-columns: 1fr; }
+        }
+    }
+
+    &__image {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 3px;
+    }
+
+    &__title {
+        font-size: $font-semi-small;
+        margin: 4px 0;
+
+        a { color: $charcoal; text-decoration: none; }
+        a:hover { color: $timber-dark; }
+    }
+
+    &__summary { margin: 0; }
+}
+
+.diary-entry {
+    max-width: 760px;
+
+    &__image {
+        margin-bottom: 24px;
+        border-radius: 4px;
+    }
+
+    img { border-radius: 4px; margin: 16px 0; }
+
+    &__back { margin-top: 40px; }
+}

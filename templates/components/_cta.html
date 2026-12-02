@@ -1,0 +1,8 @@
+{# Call to action — set: cta_heading, cta_text #}
+<section class="cta">
+    <div class="container">
+        <h2 class="cta__heading">{{ cta_heading or 'Thinking about a catio or aviary?' }}</h2>
+        <p class="cta__text">{{ (cta_text or 'Send a few photos of the space and rough measurements, and we\'ll talk through what would work.') | tbc }}</p>
+        <a class="button" href="mailto:{{ site.email }}?subject=Catio%20or%20aviary%20enquiry">Email an enquiry</a>
+    </div>
+</section>

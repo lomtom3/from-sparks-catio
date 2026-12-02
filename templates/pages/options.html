@@ -1,0 +1,35 @@
+{% extends '_layout.html' %}
+{% set title = 'Options & accessories' %}
+{% set description = 'Finishes, roof covers, shelves, ramps, tunnels and timber choices for catios and aviaries.' %}
+{% block content %}
+{% set banner_small = true %}{% set banner_label = 'Options & accessories' %}
+{% set banner_title = 'Finish it your way' %}
+{% set banner_intro = 'Options are chosen when your design is drawn up. [[c:Full list and prices to be confirmed]]' %}
+{% include 'components/_banner.html' %}
+
+<section class="section">
+    <div class="container">
+        <div class="section__intro"><h2>Options</h2><p>Choices that change how the catio or aviary is built.</p></div>
+        {% set cards = [
+            { title: 'Timber choice', visual: 'Timber', text: '[[c:Timber options to be confirmed]]' },
+            { title: 'Finishes', visual: 'Finish', text: '[[c:Natural or painted finishes — colours to be confirmed]]' },
+            { title: 'Roof covers', visual: 'Roof', text: 'Part or fully covered roofs for shelter from rain and sun.' }
+        ] %}
+        {% include 'components/_card-grid.html' %}
+    </div>
+</section>
+
+<section class="section section--tint">
+    <div class="container">
+        <div class="section__intro"><h2>Accessories</h2><p>Extras that make the space more interesting.</p></div>
+        {% set cards = [
+            { title: 'Shelves & perches', visual: 'Shelves', text: 'Places to climb, sit and watch at different heights.' },
+            { title: 'Ramps', visual: 'Ramps', text: 'Easy routes between levels, useful for older cats.' },
+            { title: 'Tunnels', visual: 'Tunnels', text: 'Mesh tunnels to join enclosures or connect to a cat flap.' }
+        ] %}
+        {% include 'components/_card-grid.html' %}
+    </div>
+</section>
+
+{% include 'components/_cta.html' %}
+{% endblock %}

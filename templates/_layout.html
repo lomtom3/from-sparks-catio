@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% if title %}{{ title }} | {% endif %}{{ site.name }} — {{ site.strapline }}</title>
+    <meta name="description" content="{{ description or site.strapline }}">
+    <link rel="stylesheet" href="{{ url('/dist/css/styles.css') }}">
+</head>
+<body>
+    {% include 'chrome/desktop-navbar.html' %}
+    <main id="main">
+        {% block content %}{% endblock %}
+    </main>
+    {% include 'chrome/footer.html' %}
+    <script src="{{ url('/dist/js/main.js') }}"></script>
+</body>
+</html>

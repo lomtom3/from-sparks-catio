@@ -1,0 +1,14 @@
+<header class="desktop-navbar">
+    <div class="container desktop-navbar__inner">
+        <a class="desktop-navbar__brand" href="{{ url('/') }}">{{ site.name }}<span>{{ site.strapline }}</span></a>
+        <nav aria-label="Main">
+            <ul class="desktop-navbar__links">
+                {% for item in site.nav %}
+                <li><a href="{{ url(item.href) }}"{% if item.key == page %} class="is-active" aria-current="page"{% endif %}>{{ item.title }}</a></li>
+                {% endfor %}
+            </ul>
+        </nav>
+        <button class="mobile-navbar__toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+    </div>
+    {% include 'chrome/mobile-navbar.html' %}
+</header>

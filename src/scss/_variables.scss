@@ -1,0 +1,35 @@
+// _variables.scss
+$breakpoint-small: 480px;
+$breakpoint-medium: 768px;
+$breakpoint-large: 1024px;
+
+$font-large: 52px;
+$font-medium: 36px;
+$font-small: 26px;
+$font-semi-small: 21px;
+$font-xsmall: 15px;
+
+// Font Weights
+$font-light: 400;
+$font-mid: 500;
+$font-semibold: 600;
+$font-bold: 700;
+
+// Fonts
+$font-heading: 'Lora', Georgia, serif;
+$font-body: 'Source Sans 3', Arial, sans-serif;
+
+// Project Colours — natural timber / garden / workshop
+$timber: #b07a45;
+$timber-dark: #7a4f27;
+$garden: #2f4a3a;
+$garden-light: #e6ede7;
+$paper: #f7f3ec;
+$charcoal: #2a2a28;
+$mesh: #8a8f8c;
+
+// "To be confirmed" (owner's cyan rule)
+$tbc-bg: #c8f6ff;
+$tbc-text: #00606e;
+
+$max-width: 1180px;

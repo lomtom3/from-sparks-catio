@@ -1,0 +1,7 @@
+<nav class="mobile-navbar__menu" id="mobile-menu" data-menu aria-label="Mobile">
+    <ul>
+        {% for item in site.nav %}
+        <li><a href="{{ url(item.href) }}"{% if item.key == page %} class="is-active" aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {% endfor %}
+    </ul>
+</nav>

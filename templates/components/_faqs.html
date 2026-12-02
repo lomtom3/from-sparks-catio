@@ -1,0 +1,9 @@
+{# FAQs — set: faqs [{q, a}] #}
+<div class="faqs">
+    {% for f in faqs %}
+    <details class="faqs__item">
+        <summary class="faqs__question">{{ f.q }}</summary>
+        <div class="faqs__answer"><p>{{ f.a | tbc }}</p></div>
+    </details>
+    {% endfor %}
+</div>

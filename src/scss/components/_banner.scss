@@ -1,0 +1,52 @@
+// components/_banner.scss
+.banner {
+    background-color: $garden;
+    @include mesh();
+    color: #fff;
+    padding: 56px 0;
+
+    @include respond-to(medium) {
+        padding: 96px 0;
+    }
+
+    &--small {
+        padding: 40px 0;
+
+        @include respond-to(medium) {
+            padding: 56px 0;
+        }
+    }
+
+    &__label {
+        color: $timber;
+        margin-bottom: 12px;
+    }
+
+    &__title {
+        font-size: $font-small;
+        max-width: 780px;
+
+        @include respond-to(medium) {
+            font-size: $font-large;
+        }
+    }
+
+    &--small &__title {
+        @include respond-to(medium) {
+            font-size: $font-medium;
+        }
+    }
+
+    &__intro {
+        font-size: 19px;
+        max-width: 680px;
+        opacity: 0.92;
+        margin: 0 0 24px;
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}

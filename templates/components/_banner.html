@@ -1,0 +1,13 @@
+{# Banner — set: banner_label, banner_title, banner_intro, banner_small (bool), banner_actions [{text, href, style}] #}
+<section class="banner{% if banner_small %} banner--small{% endif %}">
+    <div class="container">
+        {% if banner_label %}<div class="label banner__label">{{ banner_label | tbc }}</div>{% endif %}
+        <h1 class="banner__title">{{ banner_title }}</h1>
+        {% if banner_intro %}<p class="banner__intro">{{ banner_intro | tbc }}</p>{% endif %}
+        {% if banner_actions %}
+        <div class="banner__actions">
+            {% for a in banner_actions %}<a class="button{% if a.style %} button--{{ a.style }}{% endif %}" href="{{ a.href if a.href.startsWith('mailto:') else url(a.href) }}">{{ a.text }}</a>{% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</section>

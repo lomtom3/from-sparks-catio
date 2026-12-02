@@ -1,0 +1,50 @@
+// chrome/_desktop-navbar.scss
+.desktop-navbar {
+    background: $garden;
+    color: #fff;
+
+    &__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 68px;
+    }
+
+    &__brand {
+        color: #fff;
+        text-decoration: none;
+        font-family: $font-heading;
+        font-size: $font-semi-small;
+        font-weight: $font-bold;
+
+        span {
+            display: block;
+            font-family: $font-body;
+            font-size: 13px;
+            font-weight: $font-light;
+            opacity: 0.85;
+        }
+    }
+
+    &__links {
+        display: none;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        gap: 18px;
+
+        @include respond-to(large) {
+            display: flex;
+        }
+
+        a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 15px;
+            padding: 6px 0;
+            border-bottom: 2px solid transparent;
+
+            &:hover, &.is-active { border-color: $timber; }
+        }
+    }
+}

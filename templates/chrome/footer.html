@@ -1,0 +1,30 @@
+<footer class="footer">
+    <div class="container">
+        <div class="footer__grid">
+            <div>
+                <div class="footer__heading">{{ site.name }}</div>
+                <p>{{ site.strapline }}, designed and made in a small workshop. {{ site.launch | tbc }}</p>
+                <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+            </div>
+            <div>
+                <div class="footer__heading">Ranges</div>
+                <ul>
+                    <li><a href="{{ url('/catios/') }}">Catios</a></li>
+                    <li><a href="{{ url('/aviaries/') }}">Aviaries</a></li>
+                    <li><a href="{{ url('/options/') }}">Options &amp; accessories</a></li>
+                    <li><a href="{{ url('/how-it-works/') }}">Bespoke design</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer__heading">Information</div>
+                <ul>
+                    <li><a href="{{ url('/diary/') }}">Build diary</a></li>
+                    <li><a href="{{ url('/guides/') }}">Guides &amp; FAQ</a></li>
+                    <li><a href="{{ url('/about/') }}">About</a></li>
+                    <li><a href="{{ url('/contact/') }}">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer__legal">&copy; {{ year }} {{ site.name }}. Items shown in <span class="tbc">highlighted text</span> are not yet confirmed.</div>
+    </div>
+</footer>

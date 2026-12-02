@@ -1,0 +1,17 @@
+{# Diary list — uses global `diary` (newest first) #}
+{% if diary.length %}
+<div class="diary-list">
+    {% for entry in diary %}
+    <article class="diary-list__item">
+        {% if entry.image %}<img class="diary-list__image" src="{{ url('/images/' + entry.image) }}" alt="">{% endif %}
+        <div>
+            <span class="label">{{ entry.date }}</span>
+            <h2 class="diary-list__title"><a href="{{ url('/diary/' + entry.slug + '/') }}">{{ entry.title }}</a></h2>
+            {% if entry.summary %}<p class="diary-list__summary">{{ entry.summary | tbc }}</p>{% endif %}
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<p>First entries coming soon.</p>
+{% endif %}

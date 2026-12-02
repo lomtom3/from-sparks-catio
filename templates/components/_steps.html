@@ -1,0 +1,12 @@
+{# Steps — set: steps [{title, text}] #}
+<ol class="steps">
+    {% for s in steps %}
+    <li class="steps__item">
+        <div class="steps__number">{{ loop.index }}</div>
+        <div>
+            <h3 class="steps__title">{{ s.title }}</h3>
+            <p class="steps__text">{{ s.text | tbc }}</p>
+        </div>
+    </li>
+    {% endfor %}
+</ol>

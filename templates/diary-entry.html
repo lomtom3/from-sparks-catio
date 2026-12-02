@@ -1,0 +1,16 @@
+{% extends '_layout.html' %}
+{% set title = entry.title %}
+{% set description = entry.summary %}
+{% block content %}
+{% set banner_small = true %}{% set banner_label = 'Build diary · ' + entry.date %}
+{% set banner_title = entry.title %}
+{% set banner_intro = entry.summary %}
+{% include 'components/_banner.html' %}
+<section class="section">
+    <div class="container diary-entry">
+        {% if entry.image %}<img class="diary-entry__image" src="{{ url('/images/' + entry.image) }}" alt="">{% endif %}
+        {{ entry.html | safe }}
+        <p class="diary-entry__back"><a href="{{ url('/diary/') }}">&larr; All diary entries</a></p>
+    </div>
+</section>
+{% endblock %}

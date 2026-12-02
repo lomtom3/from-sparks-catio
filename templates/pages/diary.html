@@ -1,0 +1,9 @@
+{% extends '_layout.html' %}
+{% set title = 'Build diary' %}
+{% block content %}
+{% set banner_small = true %}{% set banner_label = 'Build diary' %}
+{% set banner_title = 'Follow the build' %}
+{% set banner_intro = 'Setting up the workshop, drawing the designs and building the first catio — documented as it happens.' %}
+{% include 'components/_banner.html' %}
+<section class="section"><div class="container">{% include 'components/_diary-list.html' %}</div></section>
+{% endblock %}

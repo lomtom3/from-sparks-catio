@@ -1,0 +1,23 @@
+{% extends '_layout.html' %}
+{% set title = 'Contact' %}
+{% block content %}
+{% set banner_small = true %}{% set banner_label = 'Contact' %}
+{% set banner_title = 'Get in touch' %}
+{% set banner_intro = 'Email is the best way to reach us while the workshop is being set up.' %}
+{% set banner_actions = [{ text: 'Email ' + site.email, href: 'mailto:' + site.email + '?subject=Catio%20or%20aviary%20enquiry' }] %}
+{% include 'components/_banner.html' %}
+
+<section class="section">
+    <div class="container">
+        <div class="section__intro">
+            <h2>Helpful things to send</h2>
+            <ul>
+                <li>Catio or aviary — and for aviaries, which birds</li>
+                <li>A few photos of the space, including any window, door or cat flap it should connect to</li>
+                <li>Rough measurements: width, depth and the height available</li>
+                <li>Your town or postcode area</li>
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}

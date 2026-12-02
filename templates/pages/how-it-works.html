@@ -1,0 +1,36 @@
+{% extends '_layout.html' %}
+{% set title = 'How it works' %}
+{% set description = 'How bespoke catios and aviaries are designed and built using a modular timber panel system.' %}
+{% block content %}
+{% set banner_small = true %}{% set banner_label = 'How it works' %}
+{% set banner_title = 'Bespoke, built the efficient way' %}
+{% set banner_intro = 'Every design — standard or made to measure — is built from a small set of standard timber panels.' %}
+{% include 'components/_banner.html' %}
+
+<section class="section">
+    <div class="container">
+        <div class="section__intro">
+            <h2>The panel system</h2>
+            <p>Walls, roofs, doors and corners are made as repeatable panels in a few set widths. A bespoke catio is mostly a new combination of those panels, with the odd panel cut to fit. That keeps quality consistent, build times short and designs easy to extend later.</p>
+            <p>{{ '[[c:Panel widths and sizes to be confirmed once the standard designs are drawn]]' | tbc }}</p>
+        </div>
+    </div>
+</section>
+
+<section class="section section--tint">
+    <div class="container">
+        <div class="section__intro"><h2>From enquiry to installed</h2></div>
+        {% set steps = [
+            { title: 'Enquiry', text: 'Tell us what you\'re looking for — catio or aviary, and roughly where it will go.' },
+            { title: 'Photos & measurements', text: 'Send a few photos of the space and rough measurements.' },
+            { title: 'Design sketch', text: 'We draw up a design using the panel system.' },
+            { title: 'Quote', text: '[[c:How quotes are given to be confirmed]]' },
+            { title: 'Build', text: 'Panels are made in the workshop.' },
+            { title: 'Install', text: '[[c:Delivery and installation areas to be confirmed]]' }
+        ] %}
+        {% include 'components/_steps.html' %}
+    </div>
+</section>
+
+{% include 'components/_cta.html' %}
+{% endblock %}

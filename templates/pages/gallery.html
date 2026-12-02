@@ -1,0 +1,14 @@
+{% extends '_layout.html' %}
+{% set title = 'Gallery' %}
+{% block content %}
+{% set banner_small = true %}{% set banner_label = 'Gallery' %}
+{% set banner_title = 'Finished builds' %}
+{% set banner_intro = 'Photos of finished catios and aviaries will appear here once the first builds are complete.' %}
+{% include 'components/_banner.html' %}
+
+<section class="section">
+    <div class="container">
+        <p>No finished builds yet — the first catio is planned for {{ '[[c:2027]]' | tbc }}. In the meantime, you can follow the workshop and the first build in the <a href="{{ url('/diary/') }}">build diary</a>.</p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends '_layout.html' %}
+{% set title = 'Guides & FAQ' %}
+{% block content %}
+{% set banner_small = true %}{% set banner_label = 'Guides & FAQ' %}
+{% set banner_title = 'Questions and answers' %}
+{% set banner_intro = 'Answers are being written as the business is set up. [[c:Anything highlighted is still being checked]]' %}
+{% include 'components/_banner.html' %}
+
+<section class="section">
+    <div class="container">
+        {% set faqs = [
+            { q: 'Do I need planning permission for a catio or aviary?', a: '[[c:To be checked against official guidance before publishing. Height and distance from boundaries usually matter, and catios attached to the house may be treated differently.]]' },
+            { q: 'Is the timber safe for cats and birds?', a: '[[c:Timber, treatment and finishes to be confirmed and checked for pet safety.]]' },
+            { q: 'Can a catio connect to a cat flap or window?', a: 'Yes — lean-to catios and tunnels are designed to join a window, door or cat flap.' },
+            { q: 'What base does it need?', a: '[[c:Base guidance to be written.]]' },
+            { q: 'How do I look after it?', a: '[[c:Care and maintenance guide to be written.]]' },
+            { q: 'How do I order?', a: 'For now, email an enquiry with photos and rough measurements of the space. [[c:Ordering process to be confirmed before launch.]]' }
+        ] %}
+        {% include 'components/_faqs.html' %}
+    </div>
+</section>
+
+{% include 'components/_cta.html' %}
+{% endblock %}

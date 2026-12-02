@@ -1,0 +1,28 @@
+// _mixins.scss
+@import 'variables';
+
+@mixin respond-to($breakpoint) {
+    @if $breakpoint == small {
+        @media (min-width: $breakpoint-small) {
+            @content;
+        }
+    }
+    @else if $breakpoint == medium {
+        @media (min-width: $breakpoint-medium) {
+            @content;
+        }
+    }
+    @else if $breakpoint == large {
+        @media (min-width: $breakpoint-large) {
+            @content;
+        }
+    }
+}
+
+// Wire-mesh texture used on banners and panels
+@mixin mesh($colour: rgba(255, 255, 255, 0.08), $size: 22px) {
+    background-image:
+        linear-gradient(45deg, $colour 1px, transparent 1px),
+        linear-gradient(-45deg, $colour 1px, transparent 1px);
+    background-size: $size $size;
+}

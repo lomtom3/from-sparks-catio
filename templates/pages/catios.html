@@ -1,0 +1,38 @@
+{% extends '_layout.html' %}
+{% set title = 'Catios' %}
+{% set description = 'Bespoke timber catios: window boxes, lean-tos, freestanding walk-ins, modular runs and made-to-measure designs.' %}
+{% block content %}
+{% set banner_small = true %}{% set banner_label = 'Catios' %}
+{% set banner_title = 'Timber catios for every home and garden' %}
+{% set banner_intro = 'A catio gives an indoor cat fresh air, sunshine and things to watch — safely. Choose a style below, or have one made to fit your space.' %}
+{% include 'components/_banner.html' %}
+
+<section class="section">
+    <div class="container">
+        <div class="section__intro">
+            <h2>Catio styles</h2>
+            <p>All styles are built from the same modular timber panels, so sizes can be adjusted and catios can be extended later. {{ '[[c:Sizes and prices to be confirmed]]' | tbc }}</p>
+        </div>
+        {% set cards = [
+            { id: 'window-box', title: 'Window box', visual: 'Window box', text: 'A compact enclosure fixed outside a window, giving a cat a sunny lookout without leaving the house.' },
+            { id: 'lean-to', title: 'Lean-to', visual: 'Lean-to', text: 'Three sides and a roof built against a house wall, reached through a window, door or cat flap.' },
+            { id: 'freestanding', title: 'Freestanding walk-in', visual: 'Walk-in', text: 'A standalone catio in the garden, tall enough to walk into, with room for shelves, ramps and plants.' },
+            { id: 'modular', title: 'Modular with tunnels', visual: 'Modular', text: 'Separate enclosures linked by mesh tunnels — start small and add more over time.' },
+            { id: 'bespoke', title: 'Bespoke', visual: 'Bespoke', text: 'Corners, slopes, balconies or unusual spaces — designed around your home using the same panel system.', href: '/how-it-works/', linkText: 'How bespoke works' }
+        ] %}
+        {% include 'components/_card-grid.html' %}
+    </div>
+</section>
+
+<section class="section section--tint">
+    <div class="container">
+        <div class="section__intro">
+            <h2>Make it their own</h2>
+            <p>Shelves, ramps, roof covers and tunnels can be added to any catio.</p>
+            <a class="button" href="{{ url('/options/') }}">See options &amp; accessories</a>
+        </div>
+    </div>
+</section>
+
+{% include 'components/_cta.html' %}
+{% endblock %}

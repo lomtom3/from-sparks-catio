@@ -1,0 +1,9 @@
+{# Features — set: features [{title, text}] #}
+<ul class="features">
+    {% for f in features %}
+    <li class="features__item">
+        <div class="features__title">{{ f.title }}</div>
+        <p class="features__text">{{ f.text | tbc }}</p>
+    </li>
+    {% endfor %}
+</ul>

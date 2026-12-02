@@ -1,0 +1,26 @@
+{% extends '_layout.html' %}
+{% set title = 'About' %}
+{% block content %}
+{% set banner_small = true %}{% set banner_label = 'About' %}
+{% set banner_title = 'A small workshop, starting from scratch' %}
+{% include 'components/_banner.html' %}
+
+<section class="section">
+    <div class="container">
+        <div class="section__intro">
+            <h2>The story</h2>
+            <p>{{ '[[c:Owner\'s story and background to be written by the owner]]' | tbc }}</p>
+        </div>
+        <div class="section__intro">
+            <h2>The workshop</h2>
+            <p>Everything is made in a garage workshop that is being set up from scratch. You can follow that process — tools, layout and the first builds — in the <a href="{{ url('/diary/') }}">build diary</a>.</p>
+        </div>
+        <div class="section__intro">
+            <h2>Why timber</h2>
+            <p>{{ '[[c:Why timber was chosen, and which timber, to be confirmed]]' | tbc }}</p>
+        </div>
+    </div>
+</section>
+
+{% include 'components/_cta.html' %}
+{% endblock %}

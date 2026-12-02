@@ -1,0 +1,69 @@
+// _utilities.scss
+.container {
+    max-width: $max-width;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    padding: 48px 0;
+
+    @include respond-to(medium) {
+        padding: 72px 0;
+    }
+
+    &--tint {
+        background: $garden-light;
+    }
+
+    &__intro {
+        max-width: 720px;
+        margin-bottom: 32px;
+    }
+}
+
+.button {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 4px;
+    background: $timber;
+    color: #fff;
+    font-weight: $font-semibold;
+    text-decoration: none;
+
+    &:hover { background: $timber-dark; }
+
+    &--outline {
+        background: transparent;
+        border: 2px solid currentColor;
+        color: inherit;
+
+        &:hover { background: rgba(255, 255, 255, 0.1); }
+    }
+}
+
+.label {
+    display: inline-block;
+    font-size: $font-xsmall;
+    font-weight: $font-semibold;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $timber-dark;
+}
+
+// Unconfirmed content — owner's cyan rule
+.tbc {
+    background: $tbc-bg;
+    color: $tbc-text;
+    padding: 0 4px;
+    border-radius: 3px;
+    outline: 1px dashed $tbc-text;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}

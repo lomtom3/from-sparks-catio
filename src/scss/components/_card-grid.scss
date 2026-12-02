@@ -1,0 +1,51 @@
+// components/_card-grid.scss
+.card-grid {
+    display: grid;
+    gap: 20px;
+
+    @include respond-to(medium) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to(large) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    &__card {
+        background: #fff;
+        border: 1px solid #e3ddd2;
+        border-top: 4px solid $timber;
+        border-radius: 4px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__visual {
+        height: 120px;
+        margin: -24px -24px 20px;
+        background-color: $garden-light;
+        @include mesh(rgba(47, 74, 58, 0.18), 18px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: $garden;
+        font-size: 13px;
+        font-weight: $font-semibold;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+    }
+
+    &__title {
+        font-size: $font-semi-small;
+    }
+
+    &__text {
+        margin: 0 0 16px;
+        flex: 1;
+    }
+
+    &__link {
+        font-weight: $font-semibold;
+    }
+}

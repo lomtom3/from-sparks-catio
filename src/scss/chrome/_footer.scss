@@ -1,0 +1,41 @@
+// chrome/_footer.scss
+.footer {
+    background: $charcoal;
+    color: #ddd;
+    padding: 48px 0 24px;
+    font-size: 15px;
+
+    a { color: #fff; }
+
+    &__grid {
+        display: grid;
+        gap: 28px;
+
+        @include respond-to(medium) {
+            grid-template-columns: 2fr 1fr 1fr;
+        }
+    }
+
+    &__heading {
+        font-family: $font-heading;
+        color: #fff;
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        li { margin-bottom: 6px; }
+    }
+
+    &__legal {
+        margin-top: 32px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        font-size: 13px;
+        opacity: 0.7;
+    }
+}

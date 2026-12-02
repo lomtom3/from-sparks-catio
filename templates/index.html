@@ -1,0 +1,65 @@
+{% extends '_layout.html' %}
+{% set title = 'Home' %}
+{% block content %}
+
+{% set banner_label = site.launch %}
+{% set banner_title = 'Bespoke timber catios and aviaries, built in a small workshop' %}
+{% set banner_intro = 'Safe outdoor space for cats and birds — made to fit your home and garden. Follow the workshop being set up and the first builds taking shape.' %}
+{% set banner_actions = [{ text: 'Follow the build', href: '/diary/' }, { text: 'Explore catios', href: '/catios/', style: 'outline' }] %}
+{% include 'components/_banner.html' %}
+
+<section class="section">
+    <div class="container">
+        <div class="section__intro">
+            <div class="label">What we make</div>
+            <h2>Two ranges, one way of building</h2>
+            <p>Every catio and aviary is built from the same timber panel system. Pick a standard design, or have one made to fit your space exactly.</p>
+        </div>
+        {% set cards = [
+            { title: 'Catios', text: 'Window boxes, lean-tos against the house, freestanding walk-ins and modular runs joined by tunnels.', href: '/catios/', linkText: 'See the catio range', visual: 'Catios' },
+            { title: 'Aviaries', text: 'Walk-in aviaries with sheltered sections and safety porches, plus panels to build your own layout.', href: '/aviaries/', linkText: 'See the aviary range', visual: 'Aviaries' },
+            { title: 'Made to measure', text: 'Awkward corner, sloping garden or a cat flap to connect? Bespoke designs use the same panels, sized to fit.', href: '/how-it-works/', linkText: 'How it works', visual: 'Bespoke' }
+        ] %}
+        {% include 'components/_card-grid.html' %}
+    </div>
+</section>
+
+<section class="section section--tint">
+    <div class="container">
+        <div class="section__intro">
+            <div class="label">Standard features</div>
+            <h2>Built to last outdoors</h2>
+        </div>
+        {% set features = [
+            { title: 'Solid timber frames', text: '[[c:Timber species and treatment to be confirmed]]' },
+            { title: 'Strong wire mesh', text: '[[c:Mesh type and gauge to be confirmed]]' },
+            { title: 'Modular panels', text: 'Standard panels that fit together, so designs can be extended later.' },
+            { title: 'Made to fit', text: 'Sized to your wall, window, patio or garden.' }
+        ] %}
+        {% include 'components/_features.html' %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section__intro">
+            <div class="label">Build diary</div>
+            <h2>Follow the build</h2>
+            <p>The workshop, the designs and the first catio — documented from day one.</p>
+        </div>
+        {% if diary.length %}
+            {% set latest = diary[0] %}
+            <article class="card-grid__card" style="max-width:720px">
+                <span class="label">{{ latest.date }}</span>
+                <h3 class="card-grid__title">{{ latest.title }}</h3>
+                {% if latest.summary %}<p class="card-grid__text">{{ latest.summary | tbc }}</p>{% endif %}
+                <a class="card-grid__link" href="{{ url('/diary/' + latest.slug + '/') }}">Read the latest entry &rarr;</a>
+            </article>
+        {% else %}
+            <p>First entries coming soon.</p>
+        {% endif %}
+    </div>
+</section>
+
+{% include 'components/_cta.html' %}
+{% endblock %}

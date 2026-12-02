@@ -1,0 +1,18 @@
+@import 'variables';
+@import 'mixins';
+@import 'settings';
+@import 'utilities';
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap');
+
+@import './chrome/desktop-navbar';
+@import './chrome/mobile-navbar';
+@import './chrome/footer';
+
+@import './components/banner';
+@import './components/card-grid';
+@import './components/features';
+@import './components/cta';
+@import './components/steps';
+@import './components/faqs';
+@import './components/diary';

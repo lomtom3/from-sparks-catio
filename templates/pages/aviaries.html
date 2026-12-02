@@ -1,0 +1,27 @@
+{% extends '_layout.html' %}
+{% set title = 'Aviaries' %}
+{% set description = 'Bespoke timber aviaries: walk-in aviaries, sheltered aviaries with safety porches, panels and made-to-measure designs.' %}
+{% block content %}
+{% set banner_small = true %}{% set banner_label = 'Aviaries' %}
+{% set banner_title = 'Timber aviaries, built to keep birds safe' %}
+{% set banner_intro = 'Spacious flights with shelter from the weather, built with the same panel system as our catios.' %}
+{% include 'components/_banner.html' %}
+
+<section class="section">
+    <div class="container">
+        <div class="section__intro">
+            <h2>Aviary styles</h2>
+            <p>{{ '[[c:Mesh sizes for different birds, sizes and prices to be confirmed]]' | tbc }}</p>
+        </div>
+        {% set cards = [
+            { id: 'walk-in', title: 'Walk-in aviary', visual: 'Walk-in', text: 'A full-height flight you can step into for feeding and cleaning.' },
+            { id: 'sheltered', title: 'With shelter & safety porch', visual: 'Shelter + porch', text: 'A covered section to keep birds dry, and a safety porch so birds can\'t escape when the door opens.' },
+            { id: 'panels', title: 'Aviary panels', visual: 'Panels', text: 'Individual timber and mesh panels for building or extending your own layout.' },
+            { id: 'bespoke', title: 'Bespoke', visual: 'Bespoke', text: 'Designed around your birds and your space.', href: '/how-it-works/', linkText: 'How bespoke works' }
+        ] %}
+        {% include 'components/_card-grid.html' %}
+    </div>
+</section>
+
+{% include 'components/_cta.html' %}
+{% endblock %}
