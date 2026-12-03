@@ -36,6 +36,8 @@ function renderForm() {
     <label class="designer__field">Width (mm)<input type="number" name="width" min="${L.width[0]}" max="${L.width[1]}" step="50" value="${state.width}"></label>
     <label class="designer__field">Depth (mm)<input type="number" name="depth" min="${L.depth[0]}" max="${L.depth[1]}" step="50" value="${state.depth}"></label>
   </div>
+  <div class="designer__presets" aria-label="Quick sizes">${core.PRESETS.map(p => `<button type="button" class="designer__preset${p.width === state.width && p.depth === state.depth ? ' is-active' : ''}" data-preset="${p.width}x${p.depth}" title="${p.width} × ${p.depth} mm">${esc(p.label)}</button>`).join('')}</div>
+  <p class="designer__fit" data-fit></p>
   <p class="designer__note">${esc(core.heights(state.building))}. Width ${L.width[0]}–${L.width[1]} mm, depth ${L.depth[0]}–${L.depth[1]} mm.</p>`;
   html += radioGroup('door', 'Door position', [{ value: 'front', label: 'Front' }, { value: 'left', label: 'Left side' }, { value: 'right', label: 'Right side' }], state.door);
   html += `</div>`;
@@ -325,7 +327,29 @@ function render3D() {
   }
 }
 
-function update() { renderSummary(); render3D(); }
+const FIT_TEXT = {
+  standard: 'Standard size: whole 1200 mm panels, the least waste and best value.',
+  half: 'Good size: uses a 600 mm half panel alongside the 1200 mm panels.',
+  bespoke: 'Made to measure: includes a bespoke panel or timber strip (shown in orange). Multiples of 1200 mm are best value.'
+};
+function renderFit() {
+  const el = form.querySelector('[data-fit]');
+  if (el) { const f = core.sizeFit(state); el.textContent = FIT_TEXT[f]; el.className = 'designer__fit designer__fit--' + f; }
+  form.querySelectorAll('[data-preset]').forEach(b => b.classList.toggle('is-active', b.dataset.preset === state.width + 'x' + state.depth));
+}
+
+form.addEventListener('click', e => {
+  const b = e.target.closest('[data-preset]');
+  if (!b) return;
+  const [w, d] = b.dataset.preset.split('x').map(Number);
+  state.width = core.clampSize(w, 'width');
+  state.depth = core.clampSize(d, 'depth');
+  form.elements.width.value = state.width;
+  form.elements.depth.value = state.depth;
+  update();
+});
+
+function update() { renderFit(); renderSummary(); render3D(); }
 
 renderForm();
 try { initScene(); } catch (e) {

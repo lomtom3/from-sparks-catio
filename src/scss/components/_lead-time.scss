@@ -1,0 +1,43 @@
+// components/_lead-time.scss — current lead time badge
+.lead-time {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #fff;
+    border: 1px solid #e3ddd2;
+    border-left: 4px solid #4a8a4a;
+    border-radius: 4px;
+    padding: 14px 16px;
+    margin: 0 0 24px;
+
+    &__dot {
+        flex: 0 0 auto;
+        width: 10px;
+        height: 10px;
+        margin-top: 7px;
+        border-radius: 50%;
+        background: #4a8a4a;
+        box-shadow: 0 0 0 0 rgba(74, 138, 74, .6);
+        animation: lead-time-pulse 2s infinite;
+    }
+
+    &__text { margin: 0; }
+
+    &__updated {
+        display: inline-block;
+        font-size: 13px;
+        color: #6b6357;
+    }
+
+    &--compact { padding: 10px 14px; margin-bottom: 16px; }
+}
+
+@keyframes lead-time-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(74, 138, 74, .6); }
+    70% { box-shadow: 0 0 0 8px rgba(74, 138, 74, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(74, 138, 74, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lead-time__dot { animation: none; }
+}

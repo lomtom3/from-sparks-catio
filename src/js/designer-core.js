@@ -5,9 +5,28 @@
   var LIMITS = { width: [600, 6000], depth: [600, 3600] };
   var BUILDINGS = {
     'lean-to': { label: 'Lean-to', back: false },
-    'pitched': { label: 'Pitched', back: true },
-    'freestanding': { label: 'Freestanding', back: true }
+    'pitched': { label: 'Pitched (freestanding)', back: true },
+    'freestanding': { label: 'Mono-pitch (freestanding)', back: true }
   };
+
+  // One-click sizes, in feet (approx. mm on our 600 mm grid). Width = long side, depth = short side.
+  var PRESETS = [
+    { label: '6 × 4 ft', width: 1200, depth: 1800 },
+    { label: '6 × 6 ft', width: 1800, depth: 1800 },
+    { label: '6 × 8 ft', width: 2400, depth: 1800 },
+    { label: '6 × 10 ft', width: 3000, depth: 1800 },
+    { label: '6 × 12 ft', width: 3600, depth: 1800 },
+    { label: '8 × 8 ft', width: 2400, depth: 2400 },
+    { label: '8 × 12 ft', width: 3600, depth: 2400 }
+  ];
+
+  // standard = whole 1200 panels; half = uses a 600 half panel; bespoke = made-to-measure panel or infill
+  function sizeFit(d) {
+    var dims = [d.width, d.depth];
+    if (dims.every(function (n) { return n % PANEL === 0; })) return 'standard';
+    if (dims.every(function (n) { return n % (PANEL / 2) === 0; })) return 'half';
+    return 'bespoke';
+  }
 
   function splitLength(length) {
     var pieces = [];
@@ -144,7 +163,7 @@
     return out.join('\n');
   }
 
-  var api = { PANEL: PANEL, MIN_BESPOKE: MIN_BESPOKE, LIMITS: LIMITS, BUILDINGS: BUILDINGS,
+  var api = { PANEL: PANEL, MIN_BESPOKE: MIN_BESPOKE, LIMITS: LIMITS, BUILDINGS: BUILDINGS, PRESETS: PRESETS, sizeFit: sizeFit,
     splitLength: splitLength, clampSize: clampSize, walls: walls, roofRows: roofRows,
     countPanels: countPanels, perimeterMetres: perimeterMetres, optionsFor: optionsFor,
     extrasFor: extrasFor, estimate: estimate, heights: heights, specText: specText };

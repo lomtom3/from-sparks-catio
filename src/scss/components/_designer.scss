@@ -10,6 +10,37 @@
         }
     }
 
+    &__presets {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 12px 0 6px;
+    }
+
+    &__preset {
+        font: inherit;
+        font-size: 14px;
+        padding: 6px 10px;
+        border: 1px solid #d8cfbf;
+        border-radius: 4px;
+        background: #fff;
+        cursor: pointer;
+
+        &:hover, &:focus-visible { border-color: $timber; }
+        &.is-active { background: $timber; border-color: $timber; color: #fff; }
+    }
+
+    &__fit {
+        font-size: 14px;
+        margin: 6px 0;
+        padding: 6px 10px;
+        border-left: 3px solid #d8cfbf;
+
+        &--standard { border-color: #4a8a4a; }
+        &--half { border-color: $timber; }
+        &--bespoke { border-color: #d9822b; }
+    }
+
     &__controls {
         background: #fff;
         border: 1px solid #e3ddd2;

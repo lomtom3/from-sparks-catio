@@ -67,3 +67,17 @@ test('specText lists sizes and panels for the enquiry email', () => {
   assert.match(t, /3100 × 1200 mm/);
   assert.match(t, /bespoke/i);
 });
+
+test('sizeFit: multiples of 1200 are standard', () => {
+  assert.strictEqual(core.sizeFit({ width: 2400, depth: 1200 }), 'standard');
+});
+test('sizeFit: multiples of 600 use a half panel', () => {
+  assert.strictEqual(core.sizeFit({ width: 3000, depth: 1800 }), 'half');
+});
+test('sizeFit: anything else is bespoke', () => {
+  assert.strictEqual(core.sizeFit({ width: 2000, depth: 1800 }), 'bespoke');
+});
+test('PRESETS: 6x8 ft is 2400 wide by 1800 deep', () => {
+  const p = core.PRESETS.filter(x => x.label === '6 × 8 ft')[0];
+  assert.deepStrictEqual([p.width, p.depth], [2400, 1800]);
+});

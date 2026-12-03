@@ -1,0 +1,5 @@
+{# Current lead time badge. Values in site.config.js -> leadTime #}
+<div class="lead-time{% if lead_time_compact %} lead-time--compact{% endif %}">
+    <span class="lead-time__dot" aria-hidden="true"></span>
+    <p class="lead-time__text"><strong>Current lead time: about {{ ('[[c:' + site.leadTime.weeks + ' weeks]]') | tbc }}</strong> from deposit to installation{% if not lead_time_compact %} ({{ ('[[c:' + site.leadTime.glassWeeks + ' weeks]]') | tbc }} with a glazed roof). Every build is made to order, so this is the current queue plus making time{% endif %}. <span class="lead-time__updated">Updated {{ site.leadTime.updated }}</span></p>
+</div>
