@@ -47,7 +47,7 @@
         { info: 'Clear 10 mm twinwall polycarbonate over the whole roof. Light, tough and dry underneath.', value: 'polycarbonate', label: 'Fully covered — clear polycarbonate', type: 'perRoofPanel', price: 45 },
         { info: 'Toughened glass over the whole roof. The clearest view, and adds to the lead time.', value: 'glass', label: 'Fully covered — toughened glass', type: 'perRoofPanel', price: 95 } ] },
       { key: 'base', label: 'Base', step: 'spec', choices: [
-        { info: 'We fix straight onto your patio, decking or slabs. It needs to be firm and level.', value: 'own', label: 'On your existing patio, decking or slabs', type: 'fixed', price: 0 },
+        { info: 'We fix straight onto your patio, decking or slabs. It needs to be firm, flat and level — see our base tips.', value: 'own', label: 'On your existing patio, decking or slabs', type: 'fixed', price: 0 },
         { info: 'A treated timber frame under the walls, levelled on site. Good on uneven ground.', value: 'frame', label: 'Treated timber base frame', type: 'perMetrePerimeter', price: 18 },
         { info: 'Ground anchors hold it down on grass or soil.', value: 'anchors', label: 'Ground anchors (on grass or soil)', type: 'fixed', price: 60 } ] }
     ],

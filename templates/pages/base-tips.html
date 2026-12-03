@@ -1,0 +1,106 @@
+{% extends '_layout.html' %}
+{% set title = 'Base tips' %}
+{% set description = 'How to get the base right for a timber catio or aviary: which bases work, how big to make it, getting it level and square, drainage, fixing down and keeping pets safely in.' %}
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What base does a catio or aviary need?", "acceptedAnswer": {"@type": "Answer", "text": "A firm, flat, level and square base such as paving slabs bedded on mortar, a concrete pad or sound decking. On grass, soil or uneven ground a treated timber base frame or ground anchors can be used instead."}},
+    {"@type": "Question", "name": "How big should the base be?", "acceptedAnswer": {"@type": "Answer", "text": "Use the actual outside size of the frame. For slabs or concrete, allow about 50 mm extra all round so there is solid material to fix into near the edges."}}
+  ]
+}
+</script>
+{% endblock %}
+{% block content %}
+{% set banner_small = true %}{% set banner_label = 'Guide' %}
+{% set banner_title = 'Base tips' %}
+{% set banner_intro = 'A good building starts with a good base. Get this right and the doors close properly, the frames stay square, and there are no gaps for a cat or bird to squeeze through.' %}
+{% include 'components/_banner.html' %}
+
+<section class="section">
+    <div class="container article">
+        <nav class="article__contents" aria-label="On this page">
+            <strong>On this page</strong>
+            <ul>
+                <li><a href="#why">Why the base matters</a></li>
+                <li><a href="#types">Which bases work</a></li>
+                <li><a href="#size">How big to make it</a></li>
+                <li><a href="#level">Level and square</a></li>
+                <li><a href="#water">Keeping water away</a></li>
+                <li><a href="#fixing">Fixing down</a></li>
+                <li><a href="#escape">No gaps underneath</a></li>
+                <li><a href="#checklist">Before we arrive</a></li>
+            </ul>
+        </nav>
+
+        <h2 id="why">Why the base matters</h2>
+        <p>Our catios and aviaries are built from square timber panels that bolt together. If the ground underneath slopes, dips or rocks, the panels get pulled out of square: doors stick or won't latch, joints open up, and gaps appear along the bottom. A firm, flat, level and square base avoids all of that.</p>
+        <p>Choose your base in the <a href="{{ url('/configurator/') }}">building configurator</a>. If you're not sure, send us a few photos and we'll tell you whether your patio will do.</p>
+
+        <h2 id="types">Which bases work</h2>
+        <ul>
+            <li><strong>Paving slabs.</strong> The most common choice. Slabs should be bedded on mortar across the whole slab, not just pointed between the joints, so they don't rock or sink when we drill and fix into them. An existing patio is usually fine if it's solid and level.</li>
+            <li><strong>Concrete pad.</strong> Strong and long-lasting. A typical garden-building pad is around 75 mm of compacted hardcore under 75 mm of concrete. Leave it to cure fully before installation day.</li>
+            <li><strong>Decking.</strong> Fine if it's sound and level. We fix through into the joists, so let us know which way they run. Soft or rotten boards need replacing first.</li>
+            <li><strong>Treated timber base frame.</strong> We can supply and level a timber frame under the walls. It's a good answer for uneven ground or where you'd rather not lay slabs. {{ '[[c:Price per metre in the configurator]]' | tbc }}</li>
+            <li><strong>Grass or soil.</strong> Don't stand a building straight on grass: the bottom rails stay wet, the ground moves and gaps open underneath. Use a timber base frame, or ground anchors to hold it down.</li>
+            <li><strong>Gravel or bark.</strong> Lovely as a floor inside a catio, but it needs a firm edge to fix to, such as a timber frame or a row of slabs under the walls.</li>
+        </ul>
+
+        <h2 id="size">How big to make it</h2>
+        <ul>
+            <li>Work from the <strong>actual outside size</strong> of the frame, not the round number. The configurator shows it, for example "2400 mm (actual 2448)". Our standard panels are 1224 mm wide, so buildings come out a little bigger than the nominal size.</li>
+            <li>For slabs or concrete, allow about <strong>50 mm extra all round</strong>, so there's solid material to fix into near the edges without cracking a corner.</li>
+            <li>Don't make it much bigger than that. A wide lip around the outside collects rain against the bottom rails.</li>
+            <li>For a lean-to, the base runs right up to the house wall. Check where your air bricks, drains and downpipes are before you set the size.</li>
+        </ul>
+
+        <h2 id="level">Level and square</h2>
+        <ul>
+            <li>Check level <strong>front to back and side to side</strong> with a spirit level. On a bigger base, rest the level on a long, straight piece of timber.</li>
+            <li>Aim for within {{ '[[c:5 mm]]' | tbc }} across the whole building. A slight, even fall to drain water is fine. Humps, dips and twists are not.</li>
+            <li>Check it's square by measuring both diagonals: they should be the same.</li>
+            <li>Small differences on an older patio are normal. We can pack and scribe the bottom rails to suit. Let us know about anything bigger than {{ '[[c:20 mm]]' | tbc }} before we come.</li>
+        </ul>
+
+        <h2 id="water">Keeping water away</h2>
+        <ul>
+            <li>Set the base slightly above the surrounding ground so rain runs off rather than pooling.</li>
+            <li>Give it a gentle fall <strong>away from the house</strong>, especially under a lean-to.</li>
+            <li>Keep the base below your house's damp-proof course. Never bridge it or cover air bricks.</li>
+            <li>We fit a {{ '[[c:strip of damp-proof membrane]]' | tbc }} under the bottom rails, so the timber never sits in standing water.</li>
+        </ul>
+
+        <h2 id="fixing">Fixing down</h2>
+        <ul>
+            <li>We fix the frame to the base and the house wall with stainless steel fixings, so it can't move or lift in the wind.</li>
+            <li><strong>Tell us about hidden services:</strong> water pipes, cables, gas and drains under the base or in the wall we're fixing to.</li>
+            <li>Porcelain and natural stone need special drill bits, so let us know what your patio is made of.</li>
+            <li>On grass and soil, ground anchors are driven deep into the ground and fixed to the frame.</li>
+        </ul>
+
+        <h2 id="escape">No gaps underneath</h2>
+        <ul>
+            <li><strong>Catios:</strong> cats and especially kittens can squeeze through surprisingly small gaps. The bottom rail has to sit tight to the base all the way round. That's another reason the base needs to be flat.</li>
+            <li><strong>Aviaries:</strong> rats and mice will dig or squeeze in. On soft ground, add our dig-proof mesh skirt {{ '[[c:(buried about 300 mm)]]' | tbc }}, and keep feed off the floor.</li>
+            <li>Bark, gravel or soil inside are fine on top of a solid base. Avoid loose edges that animals can dig under.</li>
+        </ul>
+
+        <h2 id="checklist">Before we arrive</h2>
+        <ul>
+            <li>The base is finished, fully set and level, and the size matches the outside size on your quote.</li>
+            <li>The area is clear, with a route to carry 2.4 m panels from the van.</li>
+            <li>You've told us about any pipes, cables, drains or air bricks.</li>
+            <li>Pets are kept indoors while we work.</li>
+        </ul>
+        <p>If the base isn't ready on the day, we may need to come back, and a return visit can be charged (see our <a href="{{ url('/terms/') }}">terms</a>). If you'd rather not do the base yourself, ask us about a timber base frame, or we can put you in touch with a local landscaper. {{ '[[c:Landscaper recommendations to be added]]' | tbc }}</p>
+        <p>Planning permission is covered in our <a href="{{ url('/guides/') }}">FAQ</a>.</p>
+    </div>
+</section>
+
+{% set cta_heading = 'Not sure about your base?' %}
+{% set cta_text = 'Send us a couple of photos and we\'ll let you know.' %}
+{% include 'components/_cta.html' %}
+{% endblock %}
