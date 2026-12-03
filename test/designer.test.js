@@ -99,3 +99,30 @@ test('estimate: half panels use the half price', () => {
 test('PRESETS: labels are metric first', () => {
   assert.match(core.PRESETS[2].label, /^2400 × 1800 mm/);
 });
+
+test('positions: against the house forces a lean-to; freestanding keeps pitched or mono-pitch', () => {
+  assert.strictEqual(core.normalise({ position: 'wall', building: 'pitched', width: 2400, depth: 1200 }).building, 'lean-to');
+  assert.strictEqual(core.normalise({ position: 'corner', building: 'freestanding', width: 2400, depth: 1200 }).building, 'lean-to');
+  assert.strictEqual(core.normalise({ position: 'freestanding', building: 'lean-to', width: 2400, depth: 1200 }).building, 'pitched');
+  assert.strictEqual(core.normalise({ position: 'freestanding', building: 'freestanding', width: 2400, depth: 1200 }).building, 'freestanding');
+});
+test('positions: corner has no left wall, and the door moves off it', () => {
+  const d = core.normalise({ position: 'corner', building: 'lean-to', width: 2400, depth: 1200, door: 'left' });
+  assert.deepStrictEqual(core.walls(d).map(w => w.side), ['front', 'right']);
+  assert.strictEqual(d.door, 'front');
+});
+test('positions: window box is 600 deep, sits on the sill, and has no back', () => {
+  const d = core.normalise({ position: 'window', building: 'pitched', width: 1800, depth: 2400 });
+  assert.strictEqual(d.building, 'window-box');
+  assert.strictEqual(d.depth, 600);
+  assert.deepStrictEqual(core.walls(d).map(w => w.side), ['front', 'left', 'right']);
+});
+test('positions: corner is cheaper than against a wall (one less side)', () => {
+  const wall = core.estimate(core.normalise({ position: 'wall', product: 'catio', width: 2400, depth: 1200 }), prices).total;
+  const corner = core.estimate(core.normalise({ position: 'corner', product: 'catio', width: 2400, depth: 1200 }), prices).total;
+  assert.ok(corner < wall);
+});
+test('window box has no door', () => {
+  const c = core.countPanels(core.normalise({ position: 'window', width: 1200, depth: 600, door: 'front' }));
+  assert.strictEqual(c.door, 0);
+});
