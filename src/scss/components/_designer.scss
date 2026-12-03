@@ -10,6 +10,96 @@
         }
     }
 
+    &__tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        list-style: none;
+        margin: 0 0 20px;
+        padding: 0 0 12px;
+        border-bottom: 1px solid #e3ddd2;
+    }
+
+    &__tab {
+        font: inherit;
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border: 0;
+        border-radius: 20px;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+
+        span {
+            display: inline-grid;
+            place-items: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #e3ddd2;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        &:hover, &:focus-visible { background: #f3eee5; }
+        &.is-done span { background: #4a8a4a; color: #fff; }
+        &.is-active { background: $timber; color: #fff; }
+        &.is-active span { background: #fff; color: $timber; }
+    }
+
+    &__pane[hidden] { display: none; }
+
+    &__group--cards .designer__choices,
+    &__group--fixing .designer__choices {
+        display: grid;
+        gap: 8px;
+    }
+
+    &__choice.designer__choice--card {
+        display: block;
+
+        span {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            text-align: left;
+            border-radius: 6px !important;
+            padding: 10px 14px !important;
+        }
+
+        small { font-weight: normal; font-size: 13px; color: #6b6357; }
+    }
+
+    &__group--fixing .designer__choice--card span {
+        display: grid;
+        grid-template-columns: 96px 1fr;
+        grid-template-rows: auto 1fr;
+        column-gap: 12px;
+
+        svg { grid-row: 1 / span 2; }
+    }
+
+    &__xsection { width: 96px; height: 70px; background: #faf7f2; border-radius: 4px; }
+
+    &__nav {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid #e3ddd2;
+
+        .button--ghost { background: transparent; color: $timber; border: 1px solid $timber; }
+        button.button { font: inherit; font-weight: 600; cursor: pointer; border: 0; }
+        button.button--ghost { border: 1px solid $timber; }
+    }
+
+    &__spec { padding-left: 18px; font-size: 15px; }
+    &__final-total { font-size: 20px; }
+
     &__presets {
         display: flex;
         flex-wrap: wrap;
