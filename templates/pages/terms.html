@@ -1,0 +1,88 @@
+{% extends '_layout.html' %}
+{% set title = 'Terms & conditions' %}
+{% block content %}
+{% set banner_small = true %}{% set banner_label = 'Terms' %}
+{% set banner_title = 'Terms & conditions' %}
+{% include 'components/_banner.html' %}
+<section class="section">
+    <div class="container">
+        <div class="section__intro">
+            <p>These terms apply to every catio, aviary, window box, tunnel and accessory we design, make and install. Please read them before you place an order. Placing an order (paying your deposit) means you accept them. {{ '[[c:Draft — to be checked by a solicitor before launch]]' | tbc }}</p>
+
+            <h2>1. Who we are</h2>
+            <p>"We", "us" and "From Sparks" means {{ '[[c:business name, owner name and trading address]]' | tbc }}. "You" means the person placing the order. Contact: <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+
+            <h2>2. Everything is made to order</h2>
+            <p>Every building we sell is bespoke and made to order for you. We use a standard way of building (our 1200&nbsp;mm panel system), but each building is designed, sized and specified to your order, and can be fitted to your house, walls, windows and garden. Nothing is made until you order it, and it is not stock we can sell to someone else.</p>
+            <p>Because of this, the 14-day cancellation period that applies to many online and off-premises purchases does not apply once we start making your order. The law exempts goods made to the customer's specifications or clearly personalised (Consumer Contracts Regulations 2013, regulation 28(1)(b)).</p>
+
+            <h2>3. Estimates, quotes and your design</h2>
+            <ul>
+                <li>Prices on this website, including from the "Design yours" planner, are <strong>estimates only</strong> and are not an offer.</li>
+                <li>We send you a written quote and a design summary (sizes, layout, mesh, fixing method, roof and extras). The quote is valid for {{ '[[c:30]]' | tbc }} days.</li>
+                <li>Please check the design summary carefully. We build exactly what it shows. Anything not listed is not included.</li>
+                <li>Changes you ask for after ordering may change the price and the dates. We'll confirm any change, and its cost, in writing before we make it.</li>
+            </ul>
+
+            <h2>4. Deposit and payment</h2>
+            <ul>
+                <li>A <strong>50% deposit</strong> is needed to place your order. We order materials and book your build once it has cleared.</li>
+                <li>The balance is due {{ '[[c:on completion of installation / before delivery]]' | tbc }}. Ownership passes to you once it is paid in full; until then the building remains ours.</li>
+                <li>If you cancel after paying your deposit, we keep what we have reasonably spent or committed so far (design time, materials bought or cut, and work done), up to the amount of the deposit. If we haven't started anything, we refund the deposit.</li>
+            </ul>
+
+            <h2>5. Your responsibilities</h2>
+            <p>Unless we have agreed in writing to do it for you, you are responsible for:</p>
+            <ul>
+                <li><strong>Measurements you give us.</strong> If we build to sizes you supplied, and they turn out to be wrong, the cost of putting it right is yours. Where we take the measurements ourselves, that's on us.</li>
+                <li><strong>Permissions.</strong> Checking whether you need planning permission, building regulations approval, or consent from a landlord, freeholder, management company or neighbour (including where buildings are near boundaries, listed buildings or conservation areas).</li>
+                <li><strong>The base and site.</strong> A firm, level base, clear access for us and the panels on the day, and a clear working area.</li>
+                <li><strong>Hidden services.</strong> Telling us where cables, pipes, drains and cavities are in walls and ground we fix into. We're not liable for damage to services we weren't told about and couldn't reasonably have seen.</li>
+                <li><strong>Your walls.</strong> We fix to walls in sound condition. We're not responsible for failure caused by poor render, brickwork or cladding.</li>
+                <li><strong>Your animals.</strong> Keeping pets and birds away from the work area during installation.</li>
+            </ul>
+
+            <h2>6. Dates and delays</h2>
+            <p>Build and installation dates are our best estimate, not a guarantee. We'll keep you updated, but we're not liable for delays caused by weather, material shortages, illness, or anything else outside our reasonable control. If a delay is long, either of us may cancel and we'll refund money paid for work and materials not yet used.</p>
+
+            <h2>7. Installation</h2>
+            <ul>
+                <li>We may need to drill and fix into your walls, fences or ground. Small marks, holes and disturbance to the immediate area are a normal part of fitting.</li>
+                <li>Panel joints and wall abutments are sealed with exterior sealant to close gaps. Mesh roofs are not designed to be waterproof.</li>
+                <li>If on the day the site isn't as described (for example the base isn't ready, or access is blocked), we may charge for a return visit.</li>
+            </ul>
+
+            <h2>8. Timber and materials</h2>
+            <p>Timber is natural. Small splits, knots, resin, colour changes, slight movement and shrinkage, and weathering to silver-grey are normal and are not defects. Treated timber will change colour over time. Mesh, staples and screws are stainless or galvanised as specified in your design.</p>
+
+            <h2>9. Problems with your building</h2>
+            <ul>
+                <li>Please check your building when it's finished and tell us about any problem in writing (photos help) within {{ '[[c:14]]' | tbc }} days, so we can look at it promptly.</li>
+                <li>Where something is our fault, we'll first repair or replace the faulty part. That is the fairest and quickest fix for a made-to-measure building.</li>
+                <li>We're not responsible for problems caused by: changes or repairs made by anyone else, moving the building, misuse, overloading (for example climbing on roofs), lack of normal maintenance, storm damage, or fair wear and tear.</li>
+            </ul>
+
+            <h2>10. Pet and bird safety</h2>
+            <p>We design our buildings to keep animals in and predators out, but no enclosure can be guaranteed escape-proof or predator-proof in every situation. Supervise animals when they first use it, check it regularly, and keep doors and hatches closed and locked. We're not liable for escapes, injury or loss caused by doors or hatches being left open, damage or modifications after installation, or gaps created by ground movement, digging or plants.</p>
+
+            <h2>11. Our liability</h2>
+            <ul>
+                <li>Our total liability to you is limited to the price you paid for the order.</li>
+                <li>We're not liable for loss that wasn't reasonably foreseeable when you ordered, or for business losses.</li>
+                <li>Nothing in these terms limits our liability for death or personal injury caused by our negligence, for fraud, or for anything else the law doesn't allow us to limit.</li>
+            </ul>
+
+            <h2>12. Your legal rights</h2>
+            <p>These terms don't affect your legal rights as a consumer, including under the Consumer Rights Act 2015. For advice on your rights, contact Citizens Advice.</p>
+
+            <h2>13. Photos</h2>
+            <p>We'd like to photograph finished buildings for our build diary and gallery. We won't show your address, your face or anything that identifies your home without your permission, and you can say no.</p>
+
+            <h2>14. General</h2>
+            <p>These terms, your quote and your design summary make up our agreement. If any part of these terms can't be enforced, the rest still applies. These terms are governed by the law of England and Wales.</p>
+
+            <p><em>Last updated: {{ '[[c:date]]' | tbc }}</em></p>
+        </div>
+    </div>
+</section>
+{% endblock %}
