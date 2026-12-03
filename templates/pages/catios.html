@@ -14,10 +14,10 @@
             <p>All styles are built from the same modular timber panels, so sizes can be adjusted and catios can be extended later. {{ '[[c:Sizes and prices to be confirmed]]' | tbc }}</p>
         </div>
         {% set cards = [
-            { id: 'window-box', title: 'Window box', icon: 'window', meta: 'Building type: lean-to · Example size: [[c:1200 × 600 mm]]', text: 'A compact enclosure fixed outside a window, giving a cat a sunny lookout without leaving the house.' , href: '/building-types/#lean-to', linkText: 'See the drawings' },
-            { id: 'lean-to', title: 'Lean-to', icon: 'lean-to', meta: 'Building type: lean-to · Example size: [[c:2400 × 1200 mm]]', text: 'Three sides and a roof built against a house wall, reached through a window, door or cat flap.' , href: '/building-types/#lean-to', linkText: 'See the drawings' },
-            { id: 'freestanding', title: 'Freestanding walk-in', icon: 'pitched', meta: 'Building type: freestanding or pitched · Example size: [[c:2400 × 1200 mm]]', text: 'A standalone catio in the garden, tall enough to walk into, with room for shelves, ramps and plants.' , href: '/building-types/#freestanding', linkText: 'See the drawings' },
-            { id: 'modular', title: 'Modular with tunnels', icon: 'modular', meta: 'Building type: tunnels + enclosures · Modules: [[c:1200 mm]]', text: 'Separate enclosures linked by mesh tunnels — start small and add more over time.' , href: '/building-types/#tunnels', linkText: 'See the drawings' },
+            { id: 'window-box', title: 'Window box', icon: 'window', meta: 'Building type: lean-to · Example size: [[c:1200 × 600 mm]]', text: 'A compact enclosure fixed outside a window, giving a cat a sunny lookout without leaving the house.' , href: '/configurator/', linkText: 'Design it' },
+            { id: 'lean-to', title: 'Lean-to', icon: 'lean-to', meta: 'Building type: lean-to · Example size: [[c:2400 × 1200 mm]]', text: 'Three sides and a roof built against a house wall, reached through a window, door or cat flap.' , href: '/configurator/', linkText: 'Design it' },
+            { id: 'freestanding', title: 'Freestanding walk-in', icon: 'pitched', meta: 'Building type: freestanding or pitched · Example size: [[c:2400 × 1200 mm]]', text: 'A standalone catio in the garden, tall enough to walk into, with room for shelves, ramps and plants.' , href: '/configurator/', linkText: 'Design it' },
+            { id: 'modular', title: 'Modular with tunnels', icon: 'modular', meta: 'Building type: tunnels + enclosures · Modules: [[c:1200 mm]]', text: 'Separate enclosures linked by mesh tunnels — start small and add more over time.' , href: '/configurator/', linkText: 'Design it' },
             { id: 'bespoke', title: 'Bespoke', icon: 'bespoke', meta: 'Built from the same [[c:1200 mm]] panels', text: 'Corners, slopes, balconies or unusual spaces — designed around your home using the same panel system.', href: '/how-it-works/', linkText: 'How bespoke works' }
         ] %}
         {% include 'components/_card-grid.html' %}
@@ -30,12 +30,12 @@
             <p>New to this? Read <a href="{{ url('/what-makes-a-good-catio/') }}">what makes a good catio or aviary</a>.</p>
             <h2>How they're built</h2>
             <p>Each style is a lean-to, pitched or freestanding building, joined up with tunnels where needed.</p>
-            <a class="button" href="{{ url('/design/') }}">Design yours in 3D</a> <a class="button button--outline" style="color:#7a4f27" href="{{ url('/building-types/') }}">See the building types</a>
+            <a class="button" href="{{ url('/configurator/') }}">Building configurator</a>
         </div>
         <div class="section__intro">
             <h2>Make it their own</h2>
             <p>Shelves, ramps, roof covers and tunnels can be added to any catio.</p>
-            <a class="button" href="{{ url('/options/') }}">See options &amp; accessories</a>
+            <a class="button" href="{{ url('/configurator/') }}">See the options in the configurator</a>
         </div>
     </div>
 </section>

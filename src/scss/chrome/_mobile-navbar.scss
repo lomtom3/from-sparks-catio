@@ -16,7 +16,7 @@
 
     &__menu {
         display: none;
-        background: $garden;
+        background: $band;
         border-top: 1px solid rgba(255, 255, 255, 0.15);
 
         &.is-open { display: block; }
@@ -38,7 +38,7 @@
             padding: 10px 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 
-            &.is-active { color: $timber; }
+            &.is-active { color: #f0c99a; }
         }
     }
 }

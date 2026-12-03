@@ -1,6 +1,7 @@
 // chrome/_desktop-navbar.scss
 .desktop-navbar {
-    background: $garden;
+    background: $band;
+    border-bottom: 3px solid $timber;
     color: #fff;
 
     &__inner {
@@ -44,7 +45,7 @@
             padding: 6px 0;
             border-bottom: 2px solid transparent;
 
-            &:hover, &.is-active { border-color: $timber; }
+            &:hover, &.is-active { border-color: #f0c99a; }
         }
     }
 }
