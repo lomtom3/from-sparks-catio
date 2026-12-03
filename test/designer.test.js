@@ -55,7 +55,7 @@ test('gable to the house: width is the gable (along the house), length runs away
   const d = design({ building: 'gable', lengthStep: 3, widthStep: 2 });
   assert.deepStrictEqual(core.dims(d), { x: d.width, z: d.length });
   const sides = core.walls(d).map(w => [w.side, w.role]);
-  assert.deepStrictEqual(sides, [['front', 'gable'], ['left', 'eaves'], ['right', 'eaves']]);
+  assert.deepStrictEqual(sides, [['front', 'gable'], ['left', 'eaves'], ['right', 'eaves'], ['back', 'gable']]);
 });
 
 test('corners: frames double up — gable/end walls fit between the full-length eaves walls', () => {
@@ -66,16 +66,33 @@ test('corners: frames double up — gable/end walls fit between the full-length 
   assert.strictEqual(left.length, d.width - 100);
 });
 
-test('corner position has no left wall, and the door moves off it', () => {
-  const d = design({ position: 'corner', door: 'left' });
-  assert.deepStrictEqual(core.walls(d).map(w => w.side), ['front', 'right']);
-  assert.strictEqual(d.door, 'front');
+test('corner: left- or right-hand, the garden-wall side is still built and priced as a full gable', () => {
+  const left = design({ position: 'corner', cornerSide: 'left', door: 'left' });
+  assert.deepStrictEqual(core.walls(left).map(w => [w.side, !!w.against]), [['front', false], ['left', true], ['right', false]]);
+  assert.strictEqual(design({ position: 'corner', cornerSide: 'left', door: 'left' }).door, 'front');
+  const right = design({ position: 'corner', cornerSide: 'right' });
+  assert.deepStrictEqual(core.doorSides(right), ['front', 'left']);
 });
 
-test('corner is cheaper than against a wall (one less side)', () => {
+test('corner wall height: chosen from a list, default 1800', () => {
+  assert.strictEqual(design({ position: 'corner' }).cornerWallHeight, 1800);
+  assert.strictEqual(design({ position: 'corner', cornerWallHeight: 1200 }).cornerWallHeight, 1200);
+  assert.strictEqual(design({ position: 'corner', cornerWallHeight: 999 }).cornerWallHeight, 1800);
+  const w = core.walls(design({ position: 'corner', cornerSide: 'right', cornerWallHeight: 1200 })).find(x => x.side === 'right');
+  assert.strictEqual(w.from, 1200);
+});
+
+test('corner is priced the same as against a wall (full gable both ends)', () => {
   const wall = core.estimate(design({ position: 'wall' }), prices).total;
   const corner = core.estimate(design({ position: 'corner' }), prices).total;
-  assert.ok(corner < wall);
+  assert.strictEqual(corner, wall);
+});
+
+test('gable to the house: a dummy gable against the house is priced too', () => {
+  const d = design({ building: 'gable', lengthStep: 2, widthStep: 2 });
+  const back = core.walls(d).find(w => w.side === 'back');
+  assert.ok(back.dummy);
+  assert.ok(!core.doorSides(d).includes('back'));
 });
 
 test('window box: fixed width, no door, aviaries cannot have one', () => {

@@ -17,7 +17,7 @@ const HOUSE_FINISHES = {
 
 const state = core.normalise({
   product: 'catio', position: 'wall', building: 'lean-to', sizeMode: 'standard', lengthStep: 2, widthStep: 1, door: 'front',
-  house: 'brick', houseColour: '#b5654a', options: {}, extras: {}, step: 'where'
+  house: 'brick', houseColour: '#b5654a', cornerSide: 'left', cornerWallHeight: 1800, options: {}, extras: {}, step: 'where'
 });
 const STEPS = [
   { key: 'where', title: 'Where & what' },
@@ -99,6 +99,11 @@ function renderForm() {
   h += `<p class="designer__note">Same frame, same options — the difference is the mesh.</p>`;
   const positions = Object.keys(core.POSITIONS).filter(k => !(k === 'window' && state.product === 'aviary'));
   h += cards('position', 'Where does it go?', positions.map(k => ({ value: k, label: core.POSITIONS[k].label, note: core.POSITIONS[k].note })), state.position, 'designer__group--cards');
+  if (state.position === 'corner') {
+    h += cards('cornerSide', 'Which side is the garden wall or fence?', [{ value: 'left', label: 'Left-hand corner' }, { value: 'right', label: 'Right-hand corner' }], state.cornerSide);
+    h += `<label class="designer__field">Garden wall height<select name="cornerWallHeight">${core.CORNER_WALL_HEIGHTS.map(v => `<option value="${v}"${v === state.cornerWallHeight ? ' selected' : ''}>${v} mm</option>`).join('')}</select></label>`;
+    h += `<p class="designer__info">We still build a full gable on the wall side, with mesh above your wall, or as a closed-in dummy gable if your wall is as tall as the building. It's priced as a full gable either way.</p>`;
+  }
   const builds = core.POSITIONS[state.position].buildings;
   if (builds.length > 1) h += cards('building', 'Roof style', builds.map(b => ({ value: b, label: core.BUILDINGS[b].label, note: core.BUILDINGS[b].info })), state.building, 'designer__group--cards');
   else h += `<p class="designer__info">${esc(core.BUILDINGS[state.building].info)}</p>`;
@@ -123,7 +128,7 @@ function renderForm() {
     <p class="designer__note">We work in millimetres. Sizes are the actual outside size of the frame. Standard sizes use whole ${core.MODULE} mm or half ${core.HALF} mm panels, so the ${core.MESH_WIDTH} mm mesh roll is used with no waste.</p></fieldset>`;
   if (!isWindow) {
     const names = { front: 'Front', left: 'Left side', right: 'Right side', back: 'Back' };
-    h += cards('door', 'Door position', core.walls(state).map(w => ({ value: w.side, label: names[w.side] })), state.door);
+    h += cards('door', 'Door position', core.doorSides(state).map(side => ({ value: side, label: names[side] })), state.door);
     h += `<p class="designer__info">Doors are framed in 75 × 47 mm (3x2) timber with a 75 mm jamb and mullion to take a lock, and braced in the corners so they don't drop.</p>`;
   }
   core.optionsFor(state.product, prices).forEach(o => { h += optionGroup(o); });
@@ -152,11 +157,13 @@ function renderForm() {
 
 function readForm() {
   const fd = new FormData(form);
-  const before = JSON.stringify([state.product, state.position, state.building, state.sizeMode, state.house]);
+  const before = JSON.stringify([state.product, state.position, state.building, state.sizeMode, state.house, state.cornerSide]);
   state.product = fd.get('product') || state.product;
   state.position = fd.get('position') || state.position;
   if (fd.get('building')) state.building = fd.get('building');
   if (fd.get('door')) state.door = fd.get('door');
+  if (fd.get('cornerSide')) state.cornerSide = fd.get('cornerSide');
+  if (fd.get('cornerWallHeight')) state.cornerWallHeight = Number(fd.get('cornerWallHeight'));
   if (fd.get('house')) {
     if (fd.get('house') !== state.house) { state.house = fd.get('house'); state.houseColour = HOUSE_FINISHES[state.house].colours[0][1]; }
     else if (fd.get('houseColour')) state.houseColour = fd.get('houseColour');
@@ -182,7 +189,7 @@ function readForm() {
   });
   state.extras = extras;
   Object.assign(state, core.normalise(state));
-  return before !== JSON.stringify([state.product, state.position, state.building, state.sizeMode, state.house]);
+  return before !== JSON.stringify([state.product, state.position, state.building, state.sizeMode, state.house, state.cornerSide]);
 }
 
 function goTo(step) {
@@ -214,7 +221,7 @@ function renderSummary() {
   const tbc = prices.confirmed ? '' : ' tbc';
   const names = { front: 'Front', back: 'Back', left: 'Left side', right: 'Right side' };
   const sides = core.walls(state).map(w =>
-    `<li><strong>${names[w.side]}${w.role === 'gable' ? ' (gable)' : ''}:</strong> ${w.split.pieces.map(p => (p.type === 'standard' || p.type === 'half') ? String(p.width) + (p.door ? ' door' : '') : `<span class="designer__tag designer__tag--${p.type}">${p.width}${p.type === 'infill' ? ' timber' : ''}</span>`).join(' + ')} mm</li>`).join('');
+    `<li><strong>${names[w.side]}${w.role === 'gable' ? ' (gable)' : ''}${w.against ? ' — against garden wall' : ''}${w.dummy ? ' — dummy gable against the house' : ''}:</strong> ${w.split.pieces.map(p => (p.type === 'standard' || p.type === 'half') ? String(p.width) + (p.door ? ' door' : '') : `<span class="designer__tag designer__tag--${p.type}">${p.width}${p.type === 'infill' ? ' timber' : ''}</span>`).join(' + ')} mm</li>`).join('');
   const body = core.specText(state, est, prices);
   const mail = `mailto:${window.DESIGNER_EMAIL}?subject=${encodeURIComponent('My ' + state.product + ' design')}&body=${encodeURIComponent(body + '\n\nMy name:\nMy postcode:\nPhotos of the space: (please attach)\n')}`;
   summaryEl.innerHTML = `
@@ -228,16 +235,21 @@ function renderSummary() {
       <tfoot><tr><th>Estimated total</th><th><span class="${tbc}">${money(est.total)}</span></th></tr></tfoot>
     </table>
     <p class="designer__disclaimer">This is an estimate only. Prices are subject to an official quote after we've seen photos and measurements of your space. Bespoke panels are priced as full panels.${prices.confirmed ? '' : ' <span class="tbc">Prices shown are placeholders and not yet confirmed.</span>'}</p>
-    <a class="button" href="${mail}">Send this design for a quote</a>
-    <p class="designer__note">Already have a quote? <a href="${BASE}/order/">Place your order</a>.</p>`;
+    <div class="designer__final-actions">
+      <a class="button" href="${mail}">Send quote request</a>
+      <a class="button button--ghost" href="${BASE}/order/">Order now</a>
+    </div>`;
   const final = form.querySelector('[data-final]');
   if (final) {
     final.innerHTML = `<h3>Your spec</h3>
       <ul class="designer__spec">${body.split('\n').filter(l => l && l.indexOf('Website estimate') !== 0 && l.indexOf('My ') !== 0).map(l => `<li>${esc(l)}</li>`).join('')}</ul>
       <p class="designer__final-total">Estimated total: <strong class="${tbc}">${money(est.total)}</strong></p>
-      <p class="designer__disclaimer">Estimate only, subject to an official quote. Current lead time about ${window.DESIGNER_LEAD_WEEKS || 4} weeks.</p>
-      <p><a class="button" href="${mail}">Send this design for a quote</a></p>
-      <p><a href="${BASE}/order/">Already have a quote? Place your order</a></p>`;
+      <p class="designer__disclaimer">Estimate only, subject to an official quote. Current lead time about ${window.DESIGNER_LEAD_WEEKS || 6} weeks.</p>
+      <div class="designer__final-actions">
+        <a class="button" href="${mail}">Send quote request</a>
+        <a class="button button--ghost" href="${BASE}/order/">Order now</a>
+      </div>
+      <p class="designer__note">Send your design and we'll reply with a fixed quote. Already have one? Order now to pay your deposit.</p>`;
   }
 }
 
@@ -381,16 +393,16 @@ function planePanel(O, u, v, n, outline, members, cover, frameColour, offsetN = 
 }
 
 // Outline + frame members for one panel: top edge follows the roof line (with a peak if the ridge crosses it)
-function framedPanel(width, heightAt, peakAt) {
-  const pts = [[0, 0], [width, 0], [width, heightAt(width)]];
+function framedPanel(width, heightAt, peakAt, from = 0) {
+  const pts = [[0, from], [width, from], [width, heightAt(width)]];
   if (peakAt !== null && peakAt > 0 && peakAt < width) pts.push([peakAt, heightAt(peakAt)]);
   pts.push([0, heightAt(0)]);
   const edge = [];
   for (let i = 0; i < pts.length; i++) edge.push([pts[i], pts[(i + 1) % pts.length]]);
   const inner = [];
-  core.memberPositions(width).forEach(a => inner.push([[a, 0], [a, heightAt(a)]]));
+  core.memberPositions(width).forEach(a => inner.push([[a, from], [a, heightAt(a)]]));
   const hMin = Math.min(heightAt(0), heightAt(width));
-  core.memberPositions(hMin).forEach(b => inner.push([[0, b], [width, b]]));
+  core.memberPositions(hMin - from).forEach(b => inner.push([[0, from + b], [width, from + b]]));
   return { outline: pts, members: edge.concat(inner) };
 }
 
@@ -412,7 +424,14 @@ function buildModel(d) {
       const heightAt = a => core.topHeight(ox + w.dir.x * a, oz + w.dir.z * a, d) - plate; // walls stop under the wall plate / roof frame
       let peak = null;
       if (ridge && w.role === 'gable') peak = (ridge.axis === 'x' ? ridge.at - ox : ridge.at - oz) * (ridge.axis === 'x' ? w.dir.x : w.dir.z);
-      const f = framedPanel(p.width, heightAt, peak);
+      const from = w.against ? Math.min(w.from, Math.min(heightAt(0), heightAt(p.width)) - 1) : 0;
+      const f = framedPanel(p.width, heightAt, peak, from);
+      if (w.dummy || (w.against && w.from >= Math.max(heightAt(0), heightAt(p.width)))) {
+        // dummy gable: closed-in timber frame, no mesh
+        const full = framedPanel(p.width, heightAt, peak, 0);
+        g.add(planePanel(O, u, up, n, full.outline, full.members.slice(0, full.outline.length), 'timber', timber));
+        return;
+      }
       const colour = p.type === 'bespoke' ? BESPOKE : timber;
       if (p.type === 'infill') { g.add(planePanel(O, u, up, n, f.outline, f.members.slice(0, f.outline.length), 'timber', timber)); return; }
       if (p.door) {
@@ -546,8 +565,9 @@ function buildSurroundings(d) {
     g.add(opening(X / 2 + 500, X / 2 + 1500, 3000, 4200, zf - 0.005));
   }
   if (pos === 'corner') {
-    const len = Z + 1500;
-    const gw = box(0.1, 1.8, len * M, wallMaterial(d, len, 1800)); gw.position.set(-0.06, 0.9, (Z - len / 2) * M); g.add(gw);
+    const len = Z + 1500, hgt = d.cornerWallHeight || 1800;
+    const gw = box(0.1, hgt * M, len * M, wallMaterial(d, len, hgt));
+    gw.position.set(d.cornerSide === 'right' ? X * M + 0.06 : -0.06, hgt / 2 * M, (Z - len / 2) * M); g.add(gw);
   }
   return g;
 }

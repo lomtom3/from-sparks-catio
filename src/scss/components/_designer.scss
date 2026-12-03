@@ -98,6 +98,15 @@
     }
 
     &__spec { padding-left: 18px; font-size: 15px; }
+
+    &__final-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 12px 0;
+
+        .button--ghost { background: transparent; color: $timber-dark; border: 2px solid $timber; }
+    }
     &__final-total { font-size: 20px; }
 
     &__info {

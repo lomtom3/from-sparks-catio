@@ -19,6 +19,7 @@
   var WALL_PLATE = 100;                  // wall plate under the roof frame (mm tall)
   var LIMITS = { length: [600, 6200], width: [600, 3800] };
   var WINDOW_BOX = { width: HALF + T, height: 900, sill: 900 };
+  var CORNER_WALL_HEIGHTS = [900, 1200, 1500, 1800, 2100]; // garden wall / fence heights to choose from
 
   var PRODUCTS = {
     catio: { label: 'Catio', mesh: '25 × 25 mm square mesh, 16 gauge', note: 'Keeps cats and kittens in and foxes out.' },
@@ -36,7 +37,7 @@
   // Where it goes, and which building shapes suit each position
   var POSITIONS = {
     'wall': { label: 'Against the back wall', note: 'Over a window or door', buildings: ['lean-to', 'gable'] },
-    'corner': { label: 'In a corner', note: 'Between the house and a garden wall or fence — one less side to build', buildings: ['lean-to', 'gable'] },
+    'corner': { label: 'In a corner', note: 'Between the house and a garden wall or fence, left- or right-hand', buildings: ['lean-to', 'gable'] },
     'side': { label: 'Down the side of the house', note: 'Along a side wall', buildings: ['lean-to', 'gable'] },
     'freestanding': { label: 'Freestanding in the garden', note: 'All four sides, no house wall', buildings: ['pitched', 'mono'] },
     'window': { label: 'Window box', note: 'On a house window, sits on the sill', buildings: ['window-box'] }
@@ -79,7 +80,12 @@
       o.width = clampSize(o.width || 1274, 'width');
     }
     if (o.building === 'window-box') o.width = WINDOW_BOX.width;
-    var sides = walls(o).map(function (w) { return w.side; });
+    if (o.position === 'corner') {
+      if (o.cornerSide !== 'right') o.cornerSide = 'left';
+      o.cornerWallHeight = Number(o.cornerWallHeight);
+      if (CORNER_WALL_HEIGHTS.indexOf(o.cornerWallHeight) < 0) o.cornerWallHeight = 1800;
+    }
+    var sides = doorSides(o);
     if (sides.indexOf(o.door) < 0) o.door = sides[0];
     return o;
   }
@@ -102,17 +108,26 @@
     return { length: length, pieces: pieces };
   }
 
+  // Walls a door can go in: real, open walls — not one against a garden wall or a dummy gable against the house
+  function doorSides(d) {
+    return walls(d).filter(function (w) { return !w.against && !w.dummy; }).map(function (w) { return w.side; });
+  }
+
   // Walls with their place on the ground: origin, direction along the wall, and which way is inside.
+  // Every wall is priced in full — a gable at both ends, even where it's against a garden wall or the house.
   function walls(d) {
     var D = dims(d), X = D.x, Z = D.z, list = [];
     function add(side, role, ox, oz, ux, uz, nx, nz, len) {
-      list.push({ side: side, role: role, origin: { x: ox, z: oz }, dir: { x: ux, z: uz }, inward: { x: nx, z: nz }, length: len, split: splitLength(len) });
+      var w = { side: side, role: role, origin: { x: ox, z: oz }, dir: { x: ux, z: uz }, inward: { x: nx, z: nz }, length: len, split: splitLength(len) };
+      if (d.position === 'corner' && side === d.cornerSide) { w.against = 'garden'; w.from = d.cornerWallHeight || 1800; }
+      list.push(w);
+      return w;
     }
-    var corner = d.position === 'corner';
     if (d.building === 'gable') {
       add('front', 'gable', T, 0, 1, 0, 0, 1, X - 2 * T);
-      if (!corner) add('left', 'eaves', 0, 0, 0, 1, 1, 0, Z);
+      add('left', 'eaves', 0, 0, 0, 1, 1, 0, Z);
       add('right', 'eaves', X, 0, 0, 1, -1, 0, Z);
+      add('back', 'gable', T, Z - T, 1, 0, 0, -1, X - 2 * T).dummy = true; // gable against the house
     } else if (d.building === 'pitched' || d.building === 'mono') {
       add('front', 'eaves', 0, 0, 1, 0, 0, 1, X);
       add('left', 'gable', 0, T, 0, 1, 1, 0, Z - 2 * T);
@@ -120,12 +135,13 @@
       add('back', 'eaves', 0, Z, 1, 0, 0, -1, X);
     } else { // lean-to, window box: front runs full length, ends fit behind it, house at the back
       add('front', 'eaves', 0, 0, 1, 0, 0, 1, X);
-      if (!corner) add('left', 'gable', 0, T, 0, 1, 1, 0, Z - T);
+      add('left', 'gable', 0, T, 0, 1, 1, 0, Z - T);
       add('right', 'gable', X, T, 0, 1, -1, 0, Z - T);
     }
     // the door goes in the first piece wide enough on its wall (a full panel if there is one)
     if (d.building !== 'window-box') {
-      var w = list.filter(function (x) { return x.side === d.door; })[0] || list[0];
+      var open = list.filter(function (x) { return !x.against && !x.dummy; });
+      var w = open.filter(function (x) { return x.side === d.door; })[0] || open[0];
       var p = w.split.pieces.filter(function (x) { return x.width >= MODULE; })[0] || w.split.pieces.filter(function (x) { return x.width >= DOOR.width; })[0];
       if (p) p.door = true;
     }
@@ -194,7 +210,7 @@
     var m = 0;
     walls(d).forEach(function (w) { if (w.role === 'eaves') m += w.length; });
     if (d.building === 'lean-to' || d.building === 'window-box') m += dims(d).x;
-    if (d.building === 'gable' && d.position === 'corner') m += dims(d).z;
+
     return Math.round(m) / 1000;
   }
 
@@ -267,7 +283,7 @@
     var out = [];
     out.push('My ' + d.product + ' design');
     out.push('Product: ' + PRODUCTS[d.product].label + ' (' + PRODUCTS[d.product].mesh + ')');
-    out.push('Position: ' + POSITIONS[d.position].label);
+    out.push('Position: ' + POSITIONS[d.position].label + (d.position === 'corner' ? ' (garden wall on the ' + d.cornerSide + ', ' + d.cornerWallHeight + ' mm high — full gable priced)' : ''));
     out.push('Building: ' + BUILDINGS[d.building].label);
     out.push('Size: length ' + d.length + ' × width ' + d.width + ' mm (actual external' + (d.sizeMode === 'bespoke' ? ', bespoke' : '') + ')');
     if (d.building !== 'window-box') out.push('Door: ' + d.door + ' (75 × 47 jambs and mullion, braced)');
@@ -284,7 +300,7 @@
 
   var api = {
     MESH_WIDTH: MESH_WIDTH, TIMBER: TIMBER, EDGE: EDGE, MODULE: MODULE, HALF: HALF, GRID: GRID, MIN_BESPOKE: MIN_BESPOKE,
-    DOOR: DOOR, WALL_PLATE: WALL_PLATE, LIMITS: LIMITS, WINDOW_BOX: WINDOW_BOX, T: T,
+    DOOR: DOOR, WALL_PLATE: WALL_PLATE, CORNER_WALL_HEIGHTS: CORNER_WALL_HEIGHTS, doorSides: doorSides, LIMITS: LIMITS, WINDOW_BOX: WINDOW_BOX, T: T,
     PRODUCTS: PRODUCTS, BUILDINGS: BUILDINGS, POSITIONS: POSITIONS, STEPS: STEPS,
     stepToMM: stepToMM, sizeOptions: sizeOptions, clampSize: clampSize, normalise: normalise, dims: dims,
     splitLength: splitLength, walls: walls, topHeight: topHeight, roofSlopes: roofSlopes, memberPositions: memberPositions,
