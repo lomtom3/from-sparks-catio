@@ -16,7 +16,8 @@
       half: 80,      // 600 mm half panel (wall or roof) — a standard size, cheaper than bespoke
       infill: 45     // solid timber strip for gaps under 300 mm
     },
-    wallPlate: 8,                        // per metre of wall plate under the roof frame
+    wallPlate: 8,
+    scribe: 6,                           // per metre of 3x1 scribe strip where the building meets a wall                        // per metre of wall plate under the roof frame
     basic: 150,                          // design, admin and consumables per job
     fitting: { base: 200, perPanel: 10 }, // delivery and installation
 

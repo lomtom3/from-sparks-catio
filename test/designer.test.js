@@ -82,10 +82,13 @@ test('corner wall height: chosen from a list, default 1800', () => {
   assert.strictEqual(w.from, 1200);
 });
 
-test('corner is priced the same as against a wall (full gable both ends)', () => {
-  const wall = core.estimate(design({ position: 'wall' }), prices).total;
-  const corner = core.estimate(design({ position: 'corner' }), prices).total;
-  assert.strictEqual(corner, wall);
+test('corner is priced as against a wall (full gable both ends), plus scribe strip along the garden wall', () => {
+  const wall = core.estimate(design({ position: 'wall' }), prices);
+  const corner = core.estimate(design({ position: 'corner' }), prices);
+  const panels = e => e.lines.find(l => l.key === 'panels').amount;
+  assert.strictEqual(panels(corner), panels(wall));
+  const d = design({ position: 'corner' });
+  assert.strictEqual(corner.total - wall.total, Math.round(core.scribeMetres(d) * prices.scribe) - Math.round(core.scribeMetres(design({ position: 'wall' })) * prices.scribe));
 });
 
 test('gable to the house: a dummy gable against the house is priced too', () => {
@@ -161,4 +164,13 @@ test('specText uses length and width, with actual external sizes', () => {
   const t = core.specText(d, core.estimate(d, prices), prices);
   assert.match(t, /length 2448 × width 1274 mm \(actual external\)/);
   assert.match(t, /estimate only/);
+});
+
+test('scribe strip: priced wherever the building meets the house or a garden wall, none when freestanding', () => {
+  const lean = design({ lengthStep: 2, widthStep: 1 });
+  assert.strictEqual(core.scribeMetres(lean), (2 * 2400 + lean.length) / 1000);
+  assert.strictEqual(core.scribeMetres(design({ position: 'freestanding', building: 'pitched' })), 0);
+  const corner = design({ position: 'corner', lengthStep: 2, widthStep: 1 });
+  assert.ok(core.scribeMetres(corner) > core.scribeMetres(lean));
+  assert.ok(core.estimate(lean, prices).lines.some(l => l.key === 'scribe'));
 });

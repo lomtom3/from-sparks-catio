@@ -214,6 +214,16 @@
     return Math.round(m) / 1000;
   }
 
+  // 3x1 scribe strip: scribed to the house (and garden wall) where the building meets it, cut flush for a tight finish
+  function scribeMetres(d) {
+    var D = dims(d), m = 0;
+    if (d.building === 'lean-to') m = 2 * 2400 + D.x;
+    else if (d.building === 'window-box') m = 2 * WINDOW_BOX.height + D.x;
+    else if (d.building === 'gable') m = 2 * 1800 + 2 * Math.hypot(D.x / 2, 600);
+    if (d.position === 'corner') m += D.z;
+    return Math.round(m) / 1000;
+  }
+
   function perimeterMetres(d) {
     var m = 0;
     walls(d).forEach(function (w) { m += w.length; });
@@ -245,6 +255,8 @@
     lines.push({ key: 'panels', label: 'Panels (' + meshPanels + ' mesh panels' + (c.half ? ', ' + c.half + ' of them half panels' : '') + (c.infill ? ', ' + c.infill + ' timber infill' : '') + ')', amount: panelTotal });
     var plate = Math.round(wallPlateMetres(d) * (prices.wallPlate || 0));
     if (plate) lines.push({ key: 'wallplate', label: 'Wall plate for the roof frame (' + wallPlateMetres(d).toFixed(1) + ' m)', amount: plate });
+    var scribe = Math.round(scribeMetres(d) * (prices.scribe || 0));
+    if (scribe) lines.push({ key: 'scribe', label: 'Scribe strip to the wall (' + scribeMetres(d).toFixed(1) + ' m, cut flush for a tight finish)', amount: scribe });
     lines.push({ key: 'basic', label: 'Basic cost (design, admin and consumables)', amount: prices.basic });
     lines.push({ key: 'fitting', label: 'Delivery and fitting', amount: prices.fitting.base + prices.fitting.perPanel * (meshPanels + c.infill) });
 
@@ -304,7 +316,7 @@
     PRODUCTS: PRODUCTS, BUILDINGS: BUILDINGS, POSITIONS: POSITIONS, STEPS: STEPS,
     stepToMM: stepToMM, sizeOptions: sizeOptions, clampSize: clampSize, normalise: normalise, dims: dims,
     splitLength: splitLength, walls: walls, topHeight: topHeight, roofSlopes: roofSlopes, memberPositions: memberPositions,
-    countPanels: countPanels, wallPlateMetres: wallPlateMetres, perimeterMetres: perimeterMetres, sizeFit: sizeFit,
+    countPanels: countPanels, wallPlateMetres: wallPlateMetres, scribeMetres: scribeMetres, perimeterMetres: perimeterMetres, sizeFit: sizeFit,
     optionsFor: optionsFor, extrasFor: extrasFor, estimate: estimate, heights: heights, specText: specText
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
