@@ -1,0 +1,67 @@
+{% extends '_layout.html' %}
+{% set title = 'Order now' %}
+{% set description = 'Order your bespoke timber catio or aviary: get a quote, pay a 50% deposit and we start making it.' %}
+{% block content %}
+{% set banner_small = true %}{% set banner_label = 'Order now' %}
+{% set banner_title = 'Order your catio or aviary' %}
+{% set banner_intro = 'Every building is made to order for you. Once you have a quote, a ' + site.order.depositPercent + '% deposit secures your place in the queue.' %}
+{% include 'components/_banner.html' %}
+
+{% set pay_href = site.order.paymentLink or ('mailto:' + site.email + '?subject=' + ('Deposit for my order' | urlencode) + '&body=' + ('My quote reference:\nMy name:\nMy postcode:\n\nPlease send me the payment details for my deposit.' | urlencode)) %}
+
+<section class="section">
+    <div class="container">
+        {% include 'components/_lead-time.html' %}
+        <div class="order__choices">
+            <div class="order__card order__card--main">
+                <div class="label">Got a quote?</div>
+                <h2>Pay your deposit</h2>
+                <p>Pay {{ site.order.depositPercent }}% of your quoted price to place your order. Put your <strong>quote reference</strong> in the payment so we can match it to your design.</p>
+                <a class="button order__pay" href="{{ pay_href }}"{% if site.order.paymentLink %} rel="noopener"{% endif %}>Pay {{ site.order.depositPercent }}% deposit</a>
+                {% if not site.order.paymentLink %}<p class="order__small">{{ '[[c:Card payment link to be set up — until then this button emails us and we send payment details]]' | tbc }}</p>{% endif %}
+                <p class="order__small">By paying your deposit you confirm you've read and accept our <a href="{{ url('/terms/') }}">terms &amp; conditions</a>, including the cancellation terms below.</p>
+            </div>
+            <div class="order__card">
+                <div class="label">No quote yet?</div>
+                <h2>Start with a design</h2>
+                <p>Design it in 3D and send it to us, or email a few photos and rough measurements. We'll reply with a design summary and a fixed quote.</p>
+                <p><a class="button" href="{{ url('/design/') }}">Design yours</a></p>
+                <p><a href="mailto:{{ site.email }}?subject=Quote%20request">Or email us for a quote</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section--tint">
+    <div class="container">
+        <div class="section__intro"><h2>How ordering works</h2></div>
+        {% set steps = [
+            { title: 'Design', text: 'Use the 3D designer, or send us photos and measurements.' },
+            { title: 'Quote', text: 'We send a fixed quote and a design summary showing exactly what we\'ll build.' },
+            { title: 'Deposit', text: 'Pay a ' + site.order.depositPercent + '% deposit to place your order. We confirm it and book your build.' },
+            { title: 'We make it', text: 'Your panels are made to order in our workshop. Current lead time: about ' + site.leadTime.weeks + ' weeks.' },
+            { title: 'Install & balance', text: 'We deliver and fit it. The balance is due [[c:on completion]].' }
+        ] %}
+        {% include 'components/_steps.html' %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section__intro">
+            <h2>Deposits and changing your mind</h2>
+            <ul>
+                <li><strong>Made to order.</strong> Every building is bespoke and made for you, so it can't be resold once it's made.</li>
+                <li><strong>Before we start making it:</strong> you can cancel and we refund your deposit, less a {{ site.order.adminFee | tbc }} admin fee to cover design and order admin. If you cancel within 14 days of ordering and we haven't started, you get a full refund.</li>
+                <li><strong>Swap instead of cancelling:</strong> your whole deposit can move to a different order — for example from an aviary to a catio, or to a tunnel run — with no admin fee.</li>
+                <li><strong>Once we've started making it:</strong> we keep what we've reasonably spent on materials and work for your order, up to the amount of the deposit.</li>
+            </ul>
+            <p>The full details are in our <a href="{{ url('/terms/') }}">terms &amp; conditions</a>. Your legal rights are not affected.</p>
+        </div>
+    </div>
+</section>
+
+{% set cta_heading = 'Questions before you order?' %}
+{% set cta_text = 'Email us and we\'ll talk it through, no obligation.' %}
+{% include 'components/_cta.html' %}
+{% endblock %}

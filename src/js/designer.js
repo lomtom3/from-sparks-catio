@@ -120,7 +120,8 @@ function renderSummary() {
       <tfoot><tr><th>Estimated total</th><th><span class="${tbc}">${money(est.total)}</span></th></tr></tfoot>
     </table>
     <p class="designer__disclaimer">This is an estimate only. Prices are subject to an official quote after we've seen photos and measurements of your space. Bespoke panels are priced as full panels.${prices.confirmed ? '' : ' <span class="tbc">Prices shown are placeholders and not yet confirmed.</span>'}</p>
-    <a class="button" href="${mail}">Send this design</a>`;
+    <a class="button" href="${mail}">Send this design for a quote</a>
+    <p class="designer__note">Already have a quote? <a href="${window.DESIGNER_BASE || ''}/order/">Place your order</a>.</p>`;
 }
 
 /* ---------------- 3D view ---------------- */

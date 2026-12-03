@@ -1,0 +1,26 @@
+// components/_order.scss — Order now page
+.order {
+    &__choices {
+        display: grid;
+        gap: 24px;
+
+        @include respond-to(medium) {
+            grid-template-columns: 3fr 2fr;
+        }
+    }
+
+    &__card {
+        background: #fff;
+        border: 1px solid #e3ddd2;
+        border-radius: 4px;
+        padding: 24px;
+
+        h2 { margin-top: 4px; }
+
+        &--main { border-top: 4px solid $timber; }
+    }
+
+    &__pay { font-size: 18px; padding: 14px 28px; margin: 8px 0 12px; }
+
+    &__small { font-size: 14px; color: #6b6357; }
+}

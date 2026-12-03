@@ -8,6 +8,8 @@ module.exports = {
   launch: '[[c:Coming 2027]]',
   // Current lead time = 3x the longest material lead time, minimum 4 weeks (see the costing sheet, Inputs tab).
   // Update these when the queue changes; 'updated' shows on the site so customers see it's current.
+  // Ordering. paymentLink: paste your Stripe / SumUp / PayPal payment link here once set up ('' = shows the email fallback).
+  order: { depositPercent: 50, adminFee: '[[c:£200]]', paymentLink: '' },
   leadTime: { weeks: 4, glassWeeks: 6, updated: 'December 2026' },
   nav: [
     { title: 'Home', href: '/', key: 'index' },
@@ -22,5 +24,6 @@ module.exports = {
     { title: 'About', href: '/about/', key: 'about' },
     { title: 'Guides & FAQ', href: '/guides/', key: 'guides' },
     { title: 'Contact', href: '/contact/', key: 'contact' },
+    { title: 'Order', href: '/order/', key: 'order' },
   ],
 };

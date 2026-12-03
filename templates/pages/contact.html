@@ -4,7 +4,7 @@
 {% set banner_small = true %}{% set banner_label = 'Contact' %}
 {% set banner_title = 'Get in touch' %}
 {% set banner_intro = 'Email is the best way to reach us while the workshop is being set up.' %}
-{% set banner_actions = [{ text: 'Email ' + site.email, href: 'mailto:' + site.email + '?subject=Catio%20or%20aviary%20enquiry' }] %}
+{% set banner_actions = [{ text: 'Email ' + site.email, href: 'mailto:' + site.email + '?subject=Catio%20or%20aviary%20enquiry' }, { text: 'Order now', href: '/order/', style: 'outline' }] %}
 {% include 'components/_banner.html' %}
 
 <section class="section">
@@ -18,6 +18,15 @@
                 <li>Rough measurements: width, depth and the height available</li>
                 <li>Your town or postcode area</li>
             </ul>
+            <h2>Contact details</h2>
+            <ul>
+                <li>Email: <a href="mailto:{{ site.email }}">{{ site.email }}</a> — we aim to reply within {{ '[[c:2 working days]]' | tbc }}</li>
+                <li>Phone: {{ '[[c:phone number]]' | tbc }}</li>
+                <li>Workshop: {{ '[[c:near Oundle, Northamptonshire — visits by appointment]]' | tbc }}</li>
+                <li>Area we install in: {{ '[[c:about 30 miles of Oundle; further by arrangement]]' | tbc }}</li>
+            </ul>
+            <h2>Ready to order?</h2>
+            <p>If you already have a quote, you can <a href="{{ url('/order/') }}">pay your deposit and place your order</a>.</p>
         </div>
     </div>
 </section>

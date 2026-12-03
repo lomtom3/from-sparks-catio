@@ -21,6 +21,7 @@
     <div class="container">
         <div class="section__intro"><h2>From enquiry to installed</h2></div>
         {% include 'components/_lead-time.html' %}
+        <p><a class="button" href="{{ url('/order/') }}">Ready to order?</a></p>
         {% set steps = [
             { title: 'Enquiry', text: 'Tell us what you\'re looking for — catio or aviary, and roughly where it will go.' },
             { title: 'Photos & measurements', text: 'Send a few photos of the space and rough measurements.' },
