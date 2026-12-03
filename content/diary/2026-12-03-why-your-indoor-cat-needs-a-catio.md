@@ -31,7 +31,7 @@ No more listening for the cat flap at midnight, or worrying every time you hear 
 
 A good catio is fully enclosed (top included), joined to the house so your cat can come and go, and has height, shelter, hiding places and things to do. We've written a full checklist: [What makes a good catio or aviary?](/what-makes-a-good-catio/)
 
-Every From Sparks catio is designed around that checklist — try yours in the [3D designer](/design/).
+Every From Sparks catio is designed around that checklist — try yours in the [building configurator](/configurator/).
 
 ---
 **Sources:** [PDSA PAW Report 2024](https://www.pdsa.org.uk/what-we-do/pdsa-animal-wellbeing-report/paw-report-2024/cats) · [University of Bristol – Bristol Cats study](https://www.bristol.ac.uk/news/2025/april/bristol-cats.html) · [Vets Now – Is my cat safe outdoors?](https://www.vets-now.com/?p=991) · [PDSA – Should you build a catio?](https://pdsa.org.uk/what-we-do/blog/should-you-build-a-catio-for-your-cat) · [Kinship – Mammal Society figure](https://www.kinship.com/uk/cat-lifestyle/outdoor-cats-uk)

@@ -3,126 +3,145 @@ const assert = require('node:assert');
 const core = require('../src/js/designer-core.js');
 const prices = require('../src/js/designer-prices.js');
 
-test('splitLength: whole panels', () => {
-  const s = core.splitLength(2400);
-  assert.deepStrictEqual(s.pieces.map(p => [p.type, p.width]), [['standard', 1200], ['standard', 1200]]);
-});
-test('splitLength: remainder >= 300 becomes one bespoke panel', () => {
-  const s = core.splitLength(3100);
-  assert.deepStrictEqual(s.pieces.map(p => [p.type, p.width]), [['standard', 1200], ['standard', 1200], ['bespoke', 700]]);
-});
-test('splitLength: remainder < 300 becomes a timber infill strip', () => {
-  const s = core.splitLength(2500);
-  assert.deepStrictEqual(s.pieces.map(p => [p.type, p.width]), [['standard', 1200], ['standard', 1200], ['infill', 100]]);
-});
-test('splitLength: a 600 remainder is a standard half panel', () => {
-  assert.deepStrictEqual(core.splitLength(600).pieces.map(p => [p.type, p.width]), [['half', 600]]);
-  assert.deepStrictEqual(core.splitLength(3000).pieces.map(p => p.type), ['standard', 'standard', 'half']);
-});
-test('clampSize keeps sizes in range and rounds to 10 mm', () => {
-  assert.strictEqual(core.clampSize(200, 'width'), 600);
-  assert.strictEqual(core.clampSize(99999, 'depth'), 3600);
-  assert.strictEqual(core.clampSize(3104, 'width'), 3100);
-});
-test('countPanels: lean-to 2400 x 1200 with door on front', () => {
-  const c = core.countPanels({ building: 'lean-to', width: 2400, depth: 1200, door: 'front' });
-  assert.strictEqual(c.wall, 3);
-  assert.strictEqual(c.door, 1);
-  assert.strictEqual(c.roof, 2);
-  assert.strictEqual(c.infill, 0);
-  assert.strictEqual(c.bespoke, 0);
-});
-test('countPanels: freestanding 3100 x 1200 has back wall and bespoke panels', () => {
-  const c = core.countPanels({ building: 'freestanding', width: 3100, depth: 1200, door: 'front' });
-  // front 3 + back 3 + sides 1 + 1 = 8 pieces, one is the door
-  assert.strictEqual(c.wall + c.door, 8);
-  assert.strictEqual(c.bespoke, 3); // front, back, and roof row
-  assert.strictEqual(c.roof, 3);
-});
-test('countPanels: pitched roof splits at the ridge', () => {
-  const c = core.countPanels({ building: 'pitched', width: 2400, depth: 2400, door: 'front' });
-  assert.strictEqual(c.roof, 4); // 2 across x 2 slopes
-});
-test('estimate: every mesh panel priced as a full panel, extras on top', () => {
-  const d = { product: 'catio', building: 'lean-to', width: 3100, depth: 1200, door: 'front',
-              options: {}, extras: { shelves: 2 } };
-  const e = core.estimate(d, prices);
-  const p = prices.panels;
-  const c = core.countPanels(d);
-  const expectedPanels = c.wall * p.wall + c.door * p.door + c.roof * p.roof + c.infill * p.infill;
-  const panelLine = e.lines.find(l => l.key === 'panels');
-  assert.strictEqual(panelLine.amount, expectedPanels);
-  assert.ok(e.lines.find(l => l.key === 'basic'));
-  assert.ok(e.lines.find(l => l.key === 'fitting'));
-  const shelves = e.lines.find(l => l.key === 'extra:shelves');
-  assert.strictEqual(shelves.amount, 2 * prices.extras.find(x => x.key === 'shelves').price);
-  assert.strictEqual(e.total, e.lines.reduce((s, l) => s + l.amount, 0));
-});
-test('estimate: aviary extras are ignored for a catio', () => {
-  const e = core.estimate({ product: 'catio', building: 'lean-to', width: 2400, depth: 1200, door: 'front', options: {}, extras: { 'nest-box': 3 } }, prices);
-  assert.ok(!e.lines.find(l => l.key === 'extra:nest-box'));
-});
-test('specText lists sizes and panels for the enquiry email', () => {
-  const d = { product: 'catio', building: 'lean-to', width: 3100, depth: 1200, door: 'front', options: {}, extras: {} };
-  const t = core.specText(d, core.estimate(d, prices), prices);
-  assert.match(t, /3100 × 1200 mm/);
-  assert.match(t, /bespoke/i);
+const design = d => core.normalise(Object.assign({ product: 'catio', position: 'wall', building: 'lean-to', options: {}, extras: {} }, d));
+
+test('panel module: 1200 mesh on 47 mm timber, at most 3/4 covered, gives 1224 and 624 mm panels', () => {
+  assert.strictEqual(core.EDGE, 12);
+  assert.strictEqual(core.MODULE, 1224);
+  assert.strictEqual(core.HALF, 624);
 });
 
-test('sizeFit: multiples of 1200 are standard', () => {
-  assert.strictEqual(core.sizeFit({ width: 2400, depth: 1200 }), 'standard');
-});
-test('sizeFit: multiples of 600 use a half panel', () => {
-  assert.strictEqual(core.sizeFit({ width: 3000, depth: 1800 }), 'half');
-});
-test('sizeFit: anything else is bespoke', () => {
-  assert.strictEqual(core.sizeFit({ width: 2000, depth: 1800 }), 'bespoke');
-});
-test('PRESETS: 6x8 ft is 2400 wide by 1800 deep', () => {
-  const p = core.PRESETS.filter(x => x.feet === '6 × 8 ft')[0];
-  assert.deepStrictEqual([p.width, p.depth], [2400, 1800]);
+test('splitLength: whole, half, bespoke and infill pieces', () => {
+  assert.deepStrictEqual(core.splitLength(2448).pieces.map(p => p.type), ['standard', 'standard']);
+  assert.deepStrictEqual(core.splitLength(3072).pieces.map(p => p.type), ['standard', 'standard', 'half']);
+  assert.deepStrictEqual(core.splitLength(2000).pieces.map(p => [p.type, p.width]), [['standard', 1224], ['bespoke', 776]]);
+  assert.deepStrictEqual(core.splitLength(1324).pieces.map(p => [p.type, p.width]), [['standard', 1224], ['infill', 100]]);
+  assert.deepStrictEqual(core.splitLength(800).pieces.map(p => p.type), ['bespoke']);
 });
 
-test('countPanels: half panels are counted, not bespoke', () => {
-  const c = core.countPanels({ building: 'lean-to', width: 3000, depth: 1200, door: 'front' });
-  assert.strictEqual(c.bespoke, 0);
-  assert.ok(c.half > 0);
-});
-test('estimate: half panels use the half price', () => {
-  const prices = { panels: { wall: 100, door: 150, roof: 100, half: 70, infill: 40 }, basic: 0, fitting: { base: 0, perPanel: 0 }, options: [], extras: [] };
-  const e = core.estimate({ building: 'lean-to', product: 'catio', width: 600, depth: 1200, door: 'side' }, prices);
-  const c = core.countPanels({ building: 'lean-to', width: 600, depth: 1200, door: 'side' });
-  const expected = c.wall * 100 + c.door * 150 + c.roof * 100 + c.half * 70 + c.infill * 40;
-  assert.strictEqual(e.lines[0].amount, expected);
-  assert.ok(c.half > 0);
-});
-test('PRESETS: labels are metric first', () => {
-  assert.match(core.PRESETS[2].label, /^2400 × 1800 mm/);
+test('standard sizes: length is whole panels; width adds the eaves frames it sits between', () => {
+  const lean = design({ lengthStep: 2, widthStep: 1 });
+  assert.strictEqual(lean.length, 2448);
+  assert.strictEqual(lean.width, 1224 + 50);
+  const free = design({ position: 'freestanding', building: 'pitched', lengthStep: 2, widthStep: 2 });
+  assert.strictEqual(free.width, 2448 + 100);
+  const opt = core.sizeOptions('lean-to', 'length')[2];
+  assert.strictEqual(opt.nominal, 2400);
+  assert.strictEqual(opt.value, 2448);
 });
 
-test('positions: against the house forces a lean-to; freestanding keeps pitched or mono-pitch', () => {
-  assert.strictEqual(core.normalise({ position: 'wall', building: 'pitched', width: 2400, depth: 1200 }).building, 'lean-to');
-  assert.strictEqual(core.normalise({ position: 'corner', building: 'freestanding', width: 2400, depth: 1200 }).building, 'lean-to');
-  assert.strictEqual(core.normalise({ position: 'freestanding', building: 'lean-to', width: 2400, depth: 1200 }).building, 'pitched');
-  assert.strictEqual(core.normalise({ position: 'freestanding', building: 'freestanding', width: 2400, depth: 1200 }).building, 'freestanding');
+test('standard sizes give whole panels on every wall, so no bespoke panels', () => {
+  [['wall', 'lean-to'], ['wall', 'gable'], ['freestanding', 'pitched'], ['freestanding', 'mono']].forEach(([position, building]) => {
+    const d = design({ position, building, lengthStep: 3, widthStep: 2 });
+    assert.strictEqual(core.countPanels(d).bespoke, 0, building);
+    assert.strictEqual(core.countPanels(d).infill, 0, building);
+  });
 });
-test('positions: corner has no left wall, and the door moves off it', () => {
-  const d = core.normalise({ position: 'corner', building: 'lean-to', width: 2400, depth: 1200, door: 'left' });
+
+test('bespoke sizes are kept exactly and can need bespoke panels', () => {
+  const d = design({ sizeMode: 'bespoke', length: 2000, width: 1500 });
+  assert.strictEqual(d.length, 2000);
+  assert.strictEqual(core.sizeFit(d), 'bespoke');
+});
+
+test('positions: against the house allows lean-to or pitched with the gable end to the house; freestanding allows pitched or mono', () => {
+  assert.strictEqual(design({ position: 'wall', building: 'pitched' }).building, 'lean-to');
+  assert.strictEqual(design({ position: 'side', building: 'gable' }).building, 'gable');
+  assert.strictEqual(design({ position: 'freestanding', building: 'lean-to' }).building, 'pitched');
+  assert.strictEqual(design({ position: 'freestanding', building: 'mono' }).building, 'mono');
+});
+
+test('gable to the house: width is the gable (along the house), length runs away from it', () => {
+  const d = design({ building: 'gable', lengthStep: 3, widthStep: 2 });
+  assert.deepStrictEqual(core.dims(d), { x: d.width, z: d.length });
+  const sides = core.walls(d).map(w => [w.side, w.role]);
+  assert.deepStrictEqual(sides, [['front', 'gable'], ['left', 'eaves'], ['right', 'eaves']]);
+});
+
+test('corners: frames double up — gable/end walls fit between the full-length eaves walls', () => {
+  const d = design({ position: 'freestanding', building: 'pitched', lengthStep: 2, widthStep: 2 });
+  const ws = core.walls(d);
+  const front = ws.find(w => w.side === 'front'), left = ws.find(w => w.side === 'left');
+  assert.strictEqual(front.length, d.length);
+  assert.strictEqual(left.length, d.width - 100);
+});
+
+test('corner position has no left wall, and the door moves off it', () => {
+  const d = design({ position: 'corner', door: 'left' });
   assert.deepStrictEqual(core.walls(d).map(w => w.side), ['front', 'right']);
   assert.strictEqual(d.door, 'front');
 });
-test('positions: window box is 600 deep, sits on the sill, and has no back', () => {
-  const d = core.normalise({ position: 'window', building: 'pitched', width: 1800, depth: 2400 });
-  assert.strictEqual(d.building, 'window-box');
-  assert.strictEqual(d.depth, 600);
-  assert.deepStrictEqual(core.walls(d).map(w => w.side), ['front', 'left', 'right']);
-});
-test('positions: corner is cheaper than against a wall (one less side)', () => {
-  const wall = core.estimate(core.normalise({ position: 'wall', product: 'catio', width: 2400, depth: 1200 }), prices).total;
-  const corner = core.estimate(core.normalise({ position: 'corner', product: 'catio', width: 2400, depth: 1200 }), prices).total;
+
+test('corner is cheaper than against a wall (one less side)', () => {
+  const wall = core.estimate(design({ position: 'wall' }), prices).total;
+  const corner = core.estimate(design({ position: 'corner' }), prices).total;
   assert.ok(corner < wall);
 });
-test('window box has no door', () => {
-  const c = core.countPanels(core.normalise({ position: 'window', width: 1200, depth: 600, door: 'front' }));
-  assert.strictEqual(c.door, 0);
+
+test('window box: fixed width, no door, aviaries cannot have one', () => {
+  const d = design({ position: 'window', lengthStep: 1.5 });
+  assert.strictEqual(d.building, 'window-box');
+  assert.strictEqual(d.width, core.WINDOW_BOX.width);
+  assert.strictEqual(core.countPanels(d).door, 0);
+  assert.strictEqual(design({ product: 'aviary', position: 'window' }).position, 'wall');
+});
+
+test('door goes in a full panel on its wall', () => {
+  const d = design({ door: 'front', lengthStep: 2.5 });
+  const front = core.walls(d).find(w => w.side === 'front');
+  const door = front.split.pieces.find(p => p.door);
+  assert.strictEqual(door.width, core.MODULE);
+  assert.strictEqual(core.countPanels(d).door, 1);
+});
+
+test('frame members are never more than 600 mm apart', () => {
+  assert.deepStrictEqual(core.memberPositions(1224), [612]);   // a 1224 panel has a cross member in the middle
+  assert.deepStrictEqual(core.memberPositions(624), []);       // a half panel needs none
+  assert.deepStrictEqual(core.memberPositions(1800), [600, 1200]);
+  core.memberPositions(2000).reduce((prev, x) => { assert.ok(x - prev <= 600); return x; }, 0);
+});
+
+test('roof heights by building', () => {
+  const lean = design({ lengthStep: 2, widthStep: 2 });
+  assert.strictEqual(core.topHeight(0, 0, lean), 1800);
+  assert.strictEqual(core.topHeight(0, lean.width, lean), 2400);
+  const gable = design({ building: 'gable', lengthStep: 2, widthStep: 2 });
+  assert.strictEqual(core.topHeight(gable.width / 2, 500, gable), 2400);
+  assert.strictEqual(core.topHeight(0, 500, gable), 1800);
+});
+
+test('wall plate: eaves walls plus the house wall for a lean-to, and it is priced', () => {
+  const d = design({ lengthStep: 2, widthStep: 1 });
+  assert.strictEqual(core.wallPlateMetres(d), (2448 * 2) / 1000);
+  assert.ok(core.estimate(d, prices).lines.some(l => l.key === 'wallplate'));
+});
+
+test('estimate: half panels use the half price and the total adds up', () => {
+  const d = design({ lengthStep: 2.5, widthStep: 1 });
+  const e = core.estimate(d, prices);
+  const c = e.counts;
+  assert.ok(c.half > 0);
+  const p = prices.panels;
+  assert.strictEqual(e.lines[0].amount, c.wall * p.wall + c.door * p.door + c.roof * p.roof + c.half * p.half + c.infill * p.infill);
+  assert.strictEqual(e.total, e.lines.reduce((s, l) => s + l.amount, 0));
+});
+
+test('options: upgrades add to the estimate', () => {
+  const base = core.estimate(design({}), prices).total;
+  const capped = core.estimate(design({ options: { fixing: 'capped', roof: 'glass' } }), prices).total;
+  assert.ok(capped > base);
+});
+
+test('products: catio and aviary differ by the mesh', () => {
+  assert.match(core.PRODUCTS.catio.mesh, /25 × 25/);
+  assert.match(core.PRODUCTS.aviary.mesh, /13 × 13/);
+  const spec = core.specText(design({ product: 'aviary' }), core.estimate(design({ product: 'aviary' }), prices), prices);
+  assert.match(spec, /13 × 13/);
+});
+
+test('specText uses length and width, with actual external sizes', () => {
+  const d = design({});
+  const t = core.specText(d, core.estimate(d, prices), prices);
+  assert.match(t, /length 2448 × width 1274 mm \(actual external\)/);
+  assert.match(t, /estimate only/);
 });

@@ -5,7 +5,7 @@
 {% set banner_label = site.launch %}
 {% set banner_title = 'Bespoke timber catios and aviaries, built in a small workshop' %}
 {% set banner_intro = 'Safe outdoor space for cats and birds — made to fit your home and garden. Follow the workshop being set up and the first builds taking shape.' %}
-{% set banner_actions = [{ text: 'Design yours in 3D', href: '/design/' }, { text: 'Follow the build', href: '/diary/', style: 'outline' }] %}
+{% set banner_actions = [{ text: 'Building configurator', href: '/configurator/' }, { text: 'Order now', href: '/order/', style: 'outline' }] %}
 {% include 'components/_banner.html' %}
 
 <section class="section">
@@ -32,8 +32,8 @@
             <h2>Built to last outdoors</h2>
         </div>
         {% set features = [
-            { title: 'Solid timber frames', text: '[[c:Pressure-treated softwood as standard, with upgrade options — to be confirmed]]' },
-            { title: 'Strong wire mesh', text: '[[c:Galvanised welded mesh, 19 gauge or heavier — to be confirmed]]' },
+            { title: 'Solid timber frames', text: 'Planed, pressure-treated pine as standard, with larch and cedar upgrades. Frame members every 600 mm.' },
+            { title: 'Strong wire mesh', text: 'Square welded galvanised mesh: 25 × 25 mm for catios, 13 × 13 mm for aviaries. Stainless staples and screws.' },
             { title: 'Modular panels', text: 'Standard panels that fit together, so designs can be extended later.' },
             { title: 'Made to fit', text: 'Sized to your wall, window, patio or garden.' }
         ] %}
@@ -59,6 +59,26 @@
         {% else %}
             <p>First entries coming soon.</p>
         {% endif %}
+    </div>
+</section>
+
+<section class="section section--tint">
+    <div class="container">
+        <div class="section__intro">
+            <div class="label">Guides &amp; FAQ</div>
+            <h2>Questions people ask</h2>
+            <p>Planning permission, bases, timber and ordering. For a longer read, see <a href="{{ url('/what-makes-a-good-catio/') }}">what makes a good catio or aviary</a> and our <a href="{{ url('/guides/') }}">guides</a>.</p>
+        </div>
+        {% include 'components/_faq-data.html' %}
+        {% include 'components/_faqs.html' %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="container" style="text-align:center">
+        <h2>Ready to order?</h2>
+        <p>Got a quote? Pay your deposit and we'll get building.</p>
+        <p><a class="button" href="{{ url('/order/') }}">Order now</a> <a class="button button--outline" style="color:#7a4f27" href="{{ url('/configurator/') }}">Building configurator</a></p>
     </div>
 </section>
 

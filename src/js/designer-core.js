@@ -1,132 +1,216 @@
-// Designer core: panel layout and price estimate. Pure functions (no browser needed) — tested in test/designer.test.js
+// Building configurator core: layout, framing and price estimate. Pure functions (no browser needed) — tested in test/designer.test.js
+//
+// Terms (owner's): WIDTH = across the gable end. LENGTH = along the side walls, parallel to them.
+// Sizes are actual external sizes in mm. We work in millimetres.
+//
+// Panel module: the mesh roll (1200 mm) may cover at most 3/4 of the 47 mm timber it's stapled to,
+// so at least ~12 mm of frame shows each side: a full panel is 1224 mm, a half panel 624 mm.
+// Side (eaves) walls run full length; gable / end walls fit between them, so frames double up at the corners.
 (function (root) {
-  var PANEL = 1200;       // standard panel width (mm) = mesh roll width
-  var MIN_BESPOKE = 300;  // remainders below this become a solid timber infill strip
-  var LIMITS = { width: [600, 6000], depth: [600, 3600] };
+  var MESH_WIDTH = 1200;                 // mesh roll width (mm) — measure a real roll and update
+  var TIMBER = { face: 47, depth: 50 };  // frame timber, 47 x 50
+  var EDGE = Math.ceil(TIMBER.face / 4); // minimum timber showing past the mesh each side (12 mm)
+  var MODULE = MESH_WIDTH + 2 * EDGE;    // full panel, outside of frame (1224 mm)
+  var HALF = MESH_WIDTH / 2 + 2 * EDGE;  // half panel (624 mm)
+  var GRID = 600;                        // frame members at most 600 mm apart, both ways
+  var MIN_BESPOKE = 300;                 // remainders below this become a solid timber infill strip
+  var T = TIMBER.depth;                  // wall thickness used where frames butt
+  var DOOR = { timber: 75, width: 600, height: 1700 }; // 75 x 47 (3x2) jambs, mullion and door frame
+  var WALL_PLATE = 100;                  // wall plate under the roof frame (mm tall)
+  var LIMITS = { length: [600, 6200], width: [600, 3800] };
+  var WINDOW_BOX = { width: HALF + T, height: 900, sill: 900 };
+
+  var PRODUCTS = {
+    catio: { label: 'Catio', mesh: '25 × 25 mm square mesh, 16 gauge', note: 'Keeps cats and kittens in and foxes out.' },
+    aviary: { label: 'Aviary', mesh: '13 × 13 mm square mesh, 19 gauge', note: 'Fine enough for finches, canaries and budgies.' }
+  };
+
   var BUILDINGS = {
-    'lean-to': { label: 'Lean-to', back: false },
-    'pitched': { label: 'Pitched (freestanding)', back: true },
-    'freestanding': { label: 'Mono-pitch (freestanding)', back: true },
-    'window-box': { label: 'Window box', back: false }
+    'lean-to': { label: 'Lean-to', eaves: ['front'], info: 'One slope, falling from the house wall to the front. Front 1800 mm, 2400 mm at the wall.' },
+    'gable': { label: 'Pitched, gable end to the house', eaves: ['left', 'right'], info: 'Two slopes with the ridge running away from the house. The back gable sits against your wall. Eaves 1800 mm, ridge 2400 mm.' },
+    'pitched': { label: 'Pitched', eaves: ['front', 'back'], info: 'Two slopes with a ridge along the length. Eaves 1800 mm, ridge 2400 mm.' },
+    'mono': { label: 'Mono-pitch', eaves: ['front', 'back'], info: 'One slope, high at the front. Front 2400 mm, back 1800 mm.' },
+    'window-box': { label: 'Window box', eaves: ['front'], info: 'A box on a house window, ' + WINDOW_BOX.width + ' mm deep and 900 mm tall, sitting on the sill.' }
   };
 
-  // Where it goes. Against the house = lean-to; freestanding = pitched or mono-pitch; window = window box on a house window.
+  // Where it goes, and which building shapes suit each position
   var POSITIONS = {
-    'wall': { label: 'Against the back wall', note: 'Lean-to on the house wall, over a window or door' },
-    'corner': { label: 'In a corner', note: 'Lean-to between the house and a garden wall or fence — one less side to build' },
-    'side': { label: 'Down the side of the house', note: 'Lean-to along a side (gable) wall' },
-    'freestanding': { label: 'Freestanding in the garden', note: 'Pitched or mono-pitch roof, all four sides' },
-    'window': { label: 'Window box', note: 'A box on a house window — 600 mm deep, sits on the sill' }
+    'wall': { label: 'Against the back wall', note: 'Over a window or door', buildings: ['lean-to', 'gable'] },
+    'corner': { label: 'In a corner', note: 'Between the house and a garden wall or fence — one less side to build', buildings: ['lean-to', 'gable'] },
+    'side': { label: 'Down the side of the house', note: 'Along a side wall', buildings: ['lean-to', 'gable'] },
+    'freestanding': { label: 'Freestanding in the garden', note: 'All four sides, no house wall', buildings: ['pitched', 'mono'] },
+    'window': { label: 'Window box', note: 'On a house window, sits on the sill', buildings: ['window-box'] }
   };
-  var WINDOW_BOX = { depth: 600, height: 900, sill: 900 };
 
-  // Make a design consistent with its position (building type, depth, door side).
-  function normalise(d) {
-    var o = {};
-    for (var k in d) o[k] = d[k];
-    o.position = POSITIONS[o.position] ? o.position : 'wall';
-    if (o.position === 'freestanding') {
-      if (o.building !== 'pitched' && o.building !== 'freestanding') o.building = 'pitched';
-    } else if (o.position === 'window') {
-      o.building = 'window-box';
-      o.depth = WINDOW_BOX.depth;
-    } else {
-      o.building = 'lean-to';
-    }
-    if (o.position === 'corner' && o.door === 'left') o.door = 'front';
-    if (!o.door) o.door = 'front';
-    return o;
-  }
-
-  // One-click sizes. We work in millimetres; feet shown as the approximate conversion. Width = long side, depth = short side.
-  var PRESETS = [
-    { label: '1200 × 1800 mm', feet: '6 × 4 ft', width: 1200, depth: 1800 },
-    { label: '1800 × 1800 mm', feet: '6 × 6 ft', width: 1800, depth: 1800 },
-    { label: '2400 × 1800 mm', feet: '6 × 8 ft', width: 2400, depth: 1800 },
-    { label: '3000 × 1800 mm', feet: '6 × 10 ft', width: 3000, depth: 1800 },
-    { label: '3600 × 1800 mm', feet: '6 × 12 ft', width: 3600, depth: 1800 },
-    { label: '2400 × 2400 mm', feet: '8 × 8 ft', width: 2400, depth: 2400 },
-    { label: '3600 × 2400 mm', feet: '8 × 12 ft', width: 3600, depth: 2400 }
-  ];
-
-  // standard = whole 1200 panels; half = uses a 600 half panel; bespoke = made-to-measure panel or infill
-  function sizeFit(d) {
-    var dims = [d.width, d.depth];
-    if (dims.every(function (n) { return n % PANEL === 0; })) return 'standard';
-    if (dims.every(function (n) { return n % (PANEL / 2) === 0; })) return 'half';
-    return 'bespoke';
-  }
-
-  function splitLength(length) {
-    var pieces = [];
-    var whole = Math.floor(length / PANEL);
-    var rem = length - whole * PANEL;
-    for (var i = 0; i < whole; i++) pieces.push({ type: 'standard', width: PANEL });
-    if (rem === PANEL / 2) pieces.push({ type: 'half', width: rem });
-    else if (rem >= MIN_BESPOKE) pieces.push({ type: 'bespoke', width: rem });
-    else if (rem > 0) {
-      if (pieces.length === 0) pieces.push({ type: rem === PANEL / 2 ? 'half' : 'bespoke', width: rem });
-      else pieces.push({ type: 'infill', width: rem });
-    }
-    return { length: length, pieces: pieces };
+  // Standard sizes: whole and half panels. Length = panels along the side; width adds the frames it sits between.
+  var STEPS = { length: [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5], width: [1, 1.5, 2, 2.5, 3] };
+  function stepToMM(n) { return Math.floor(n) * MODULE + (n % 1 ? HALF : 0); }
+  function eavesCount(building) { return BUILDINGS[building].eaves.length; }
+  function sizeOptions(building, which) {
+    return STEPS[which].map(function (n) {
+      var mm = stepToMM(n) + (which === 'width' ? T * eavesCount(building) : 0);
+      return { step: n, nominal: n * MESH_WIDTH, value: mm, label: (n * MESH_WIDTH) + ' mm (actual ' + mm + ')' };
+    });
   }
 
   function clampSize(value, which) {
     var lim = LIMITS[which];
-    var v = Math.round((Number(value) || 0) / 10) * 10;
+    var v = Math.round(Number(value) || 0);
     return Math.min(lim[1], Math.max(lim[0], v));
   }
 
-  // Walls: front + sides (+ back unless lean-to). Roof: width pieces x depth pieces (pitched split at the ridge).
+  // Make a design consistent: building suits the position, sizes follow the size mode, door is on a real wall.
+  function normalise(d) {
+    var o = {};
+    for (var k in d) o[k] = d[k];
+    if (!PRODUCTS[o.product]) o.product = 'catio';
+    if (!POSITIONS[o.position] || (o.position === 'window' && o.product === 'aviary')) o.position = 'wall';
+    var allowed = POSITIONS[o.position].buildings;
+    if (allowed.indexOf(o.building) < 0) o.building = allowed[0];
+    o.sizeMode = o.sizeMode === 'bespoke' ? 'bespoke' : 'standard';
+    if (o.sizeMode === 'standard') {
+      if (STEPS.length.indexOf(Number(o.lengthStep)) < 0) o.lengthStep = 2;
+      if (STEPS.width.indexOf(Number(o.widthStep)) < 0) o.widthStep = 1;
+      o.lengthStep = Number(o.lengthStep); o.widthStep = Number(o.widthStep);
+      o.length = stepToMM(o.lengthStep);
+      o.width = stepToMM(o.widthStep) + T * eavesCount(o.building);
+    } else {
+      o.length = clampSize(o.length || 2448, 'length');
+      o.width = clampSize(o.width || 1274, 'width');
+    }
+    if (o.building === 'window-box') o.width = WINDOW_BOX.width;
+    var sides = walls(o).map(function (w) { return w.side; });
+    if (sides.indexOf(o.door) < 0) o.door = sides[0];
+    return o;
+  }
+
+  // x runs along the house (or the front), z away from it. Gable-to-house buildings run their length in z.
+  function dims(d) {
+    return d.building === 'gable' ? { x: d.width, z: d.length } : { x: d.length, z: d.width };
+  }
+
+  function splitLength(length) {
+    var pieces = [];
+    var n = Math.floor((length + 0.5) / MODULE);
+    var rem = Math.round(length - n * MODULE);
+    var at = 0;
+    for (var i = 0; i < n; i++) { pieces.push({ type: 'standard', width: MODULE, start: at }); at += MODULE; }
+    if (rem > 0) {
+      var type = rem === HALF ? 'half' : (rem >= MIN_BESPOKE || n === 0) ? 'bespoke' : 'infill';
+      pieces.push({ type: type, width: rem, start: at });
+    }
+    return { length: length, pieces: pieces };
+  }
+
+  // Walls with their place on the ground: origin, direction along the wall, and which way is inside.
   function walls(d) {
-    var w = splitLength(d.width), dep = splitLength(d.depth);
-    var list = [{ side: 'front', split: w }];
-    if (d.position !== 'corner') list.push({ side: 'left', split: dep });
-    list.push({ side: 'right', split: dep });
-    if (BUILDINGS[d.building].back) list.push({ side: 'back', split: w });
+    var D = dims(d), X = D.x, Z = D.z, list = [];
+    function add(side, role, ox, oz, ux, uz, nx, nz, len) {
+      list.push({ side: side, role: role, origin: { x: ox, z: oz }, dir: { x: ux, z: uz }, inward: { x: nx, z: nz }, length: len, split: splitLength(len) });
+    }
+    var corner = d.position === 'corner';
+    if (d.building === 'gable') {
+      add('front', 'gable', T, 0, 1, 0, 0, 1, X - 2 * T);
+      if (!corner) add('left', 'eaves', 0, 0, 0, 1, 1, 0, Z);
+      add('right', 'eaves', X, 0, 0, 1, -1, 0, Z);
+    } else if (d.building === 'pitched' || d.building === 'mono') {
+      add('front', 'eaves', 0, 0, 1, 0, 0, 1, X);
+      add('left', 'gable', 0, T, 0, 1, 1, 0, Z - 2 * T);
+      add('right', 'gable', X, T, 0, 1, -1, 0, Z - 2 * T);
+      add('back', 'eaves', 0, Z, 1, 0, 0, -1, X);
+    } else { // lean-to, window box: front runs full length, ends fit behind it, house at the back
+      add('front', 'eaves', 0, 0, 1, 0, 0, 1, X);
+      if (!corner) add('left', 'gable', 0, T, 0, 1, 1, 0, Z - T);
+      add('right', 'gable', X, T, 0, 1, -1, 0, Z - T);
+    }
+    // the door goes in the first piece wide enough on its wall (a full panel if there is one)
+    if (d.building !== 'window-box') {
+      var w = list.filter(function (x) { return x.side === d.door; })[0] || list[0];
+      var p = w.split.pieces.filter(function (x) { return x.width >= MODULE; })[0] || w.split.pieces.filter(function (x) { return x.width >= DOOR.width; })[0];
+      if (p) p.door = true;
+    }
     return list;
   }
 
-  function roofRows(d) {
-    if (d.building === 'pitched') {
-      var half = splitLength(d.depth / 2);
-      return [half, half];
+  // Height of the top of the frame (mm) at a point on the ground
+  function topHeight(x, z, d) {
+    var D = dims(d);
+    switch (d.building) {
+      case 'window-box': return WINDOW_BOX.height;
+      case 'lean-to': return 1800 + 600 * z / D.z;
+      case 'gable': return 1800 + 600 * (1 - Math.abs(x - D.x / 2) / (D.x / 2));
+      case 'pitched': return 1800 + 600 * (1 - Math.abs(z - D.z / 2) / (D.z / 2));
+      default: return 2400 - 600 * z / D.z; // mono
     }
-    return [splitLength(d.depth)];
+  }
+
+  // Roof slopes: panels run along the length (u) and each spans its whole slope (v)
+  function roofSlopes(d) {
+    var D = dims(d), X = D.x, Z = D.z;
+    function slope(ox, oy, oz, ux, uz, vx, vz, run, rise, len) {
+      return { origin: { x: ox, y: oy, z: oz }, u: { x: ux, z: uz }, v: { x: vx, z: vz }, run: run, rise: rise, split: splitLength(len) };
+    }
+    switch (d.building) {
+      case 'window-box': return [slope(0, WINDOW_BOX.height, 0, 1, 0, 0, 1, Z, 0, X)];
+      case 'lean-to': return [slope(0, 1800, 0, 1, 0, 0, 1, Z, 600, X)];
+      case 'mono': return [slope(0, 1800, Z, 1, 0, 0, -1, Z, 600, X)];
+      case 'pitched': return [slope(0, 1800, 0, 1, 0, 0, 1, Z / 2, 600, X), slope(0, 1800, Z, 1, 0, 0, -1, Z / 2, 600, X)];
+      default: return [slope(0, 1800, 0, 0, 1, 1, 0, X / 2, 600, Z), slope(X, 1800, 0, 0, 1, -1, 0, X / 2, 600, Z)]; // gable
+    }
+  }
+
+  // Frame members inside a panel: evenly spaced, never more than 600 mm apart
+  function divisions(size) { return Math.max(1, Math.ceil((size - 2 * EDGE) / GRID - 0.001)); }
+  function memberPositions(size) {
+    var n = divisions(size), out = [];
+    for (var i = 1; i < n; i++) out.push(Math.round(size * i / n));
+    return out;
   }
 
   function countPanels(d) {
     var c = { wall: 0, door: 0, roof: 0, half: 0, infill: 0, bespoke: 0, bespokeSizes: [], infillSizes: [] };
-    var doorPlaced = d.building === 'window-box';
     walls(d).forEach(function (wall) {
       wall.split.pieces.forEach(function (p) {
         if (p.type === 'infill') { c.infill++; c.infillSizes.push(p.width); return; }
         if (p.type === 'bespoke') { c.bespoke++; c.bespokeSizes.push(p.width); }
-        if (!doorPlaced && wall.side === (d.door || 'front') && p.width >= 600) { c.door++; doorPlaced = true; }
+        if (p.door) c.door++;
         else if (p.type === 'half') c.half++;
         else c.wall++;
       });
     });
-    var w = splitLength(d.width);
-    roofRows(d).forEach(function (row) {
-      w.pieces.forEach(function (wp) {
-        row.pieces.forEach(function (rp) {
-          if (wp.type === 'infill' || rp.type === 'infill') { c.infill++; return; }
-          if (wp.type === 'bespoke' || rp.type === 'bespoke') { c.bespoke++; c.roof++; }
-          else if (wp.type === 'half' || rp.type === 'half') c.half++;
-          else c.roof++;
-        });
+    roofSlopes(d).forEach(function (s) {
+      s.split.pieces.forEach(function (p) {
+        if (p.type === 'infill') { c.infill++; return; }
+        if (p.type === 'bespoke') c.bespoke++;
+        if (p.type === 'half') c.half++;
+        else c.roof++;
       });
     });
-    // only count each distinct bespoke roof row once in the sizes list
     return c;
   }
 
+  // Wall plate under the roof frame: on top of each eaves wall, plus the house wall for lean-tos and window boxes
+  function wallPlateMetres(d) {
+    var m = 0;
+    walls(d).forEach(function (w) { if (w.role === 'eaves') m += w.length; });
+    if (d.building === 'lean-to' || d.building === 'window-box') m += dims(d).x;
+    if (d.building === 'gable' && d.position === 'corner') m += dims(d).z;
+    return Math.round(m) / 1000;
+  }
+
   function perimeterMetres(d) {
-    var p = 2 * d.width + 2 * d.depth;
-    if (!BUILDINGS[d.building].back) p -= d.width;
-    if (d.position === 'corner') p -= d.depth;
-    return p / 1000;
+    var m = 0;
+    walls(d).forEach(function (w) { m += w.length; });
+    return Math.round(m) / 1000;
+  }
+
+  // standard = whole panels only; half = uses half panels; bespoke = made-to-measure panel or infill strip
+  function sizeFit(d) {
+    var types = [];
+    walls(d).forEach(function (w) { w.split.pieces.forEach(function (p) { types.push(p.type); }); });
+    if (types.some(function (t) { return t === 'bespoke' || t === 'infill'; })) return 'bespoke';
+    if (types.indexOf('half') >= 0) return 'half';
+    return 'standard';
   }
 
   function optionsFor(product, prices) {
@@ -142,7 +226,9 @@
     var lines = [];
     var meshPanels = c.wall + c.door + c.roof + c.half;
     var panelTotal = c.wall * p.wall + c.door * p.door + c.roof * p.roof + c.half * (p.half || p.wall) + c.infill * p.infill;
-    lines.push({ key: 'panels', label: 'Panels (' + meshPanels + ' mesh panels' + (c.half ? ', ' + c.half + ' of them 600 mm half panels' : '') + (c.infill ? ', ' + c.infill + ' timber infill' : '') + ')', amount: panelTotal });
+    lines.push({ key: 'panels', label: 'Panels (' + meshPanels + ' mesh panels' + (c.half ? ', ' + c.half + ' of them half panels' : '') + (c.infill ? ', ' + c.infill + ' timber infill' : '') + ')', amount: panelTotal });
+    var plate = Math.round(wallPlateMetres(d) * (prices.wallPlate || 0));
+    if (plate) lines.push({ key: 'wallplate', label: 'Wall plate for the roof frame (' + wallPlateMetres(d).toFixed(1) + ' m)', amount: plate });
     lines.push({ key: 'basic', label: 'Basic cost (design, admin and consumables)', amount: prices.basic });
     lines.push({ key: 'fitting', label: 'Delivery and fitting', amount: prices.fitting.base + prices.fitting.perPanel * (meshPanels + c.infill) });
 
@@ -173,23 +259,19 @@
     return { counts: c, lines: lines, total: total };
   }
 
-  function heights(building) {
-    if (building === 'window-box') return 'Sits on the window sill, ' + WINDOW_BOX.height + ' mm tall';
-    if (building === 'lean-to') return 'Front 1800 mm, 2400 mm at the wall';
-    if (building === 'pitched') return 'Eaves 1800 mm, ridge 2400 mm';
-    return 'Front 2400 mm, back 1800 mm';
-  }
+  function heights(building) { return BUILDINGS[building].info.replace(/^.*?\. /, ''); }
 
   function specText(d, est, prices) {
     var c = est.counts, cur = prices.currency;
     var opts = d.options || {};
     var out = [];
     out.push('My ' + d.product + ' design');
-    if (d.position && POSITIONS[d.position]) out.push('Position: ' + POSITIONS[d.position].label);
-    out.push('Building type: ' + BUILDINGS[d.building].label);
-    out.push('Size: ' + d.width + ' × ' + d.depth + ' mm (' + heights(d.building) + ')');
-    if (d.building !== 'window-box') out.push('Door: ' + (d.door || 'front'));
-    out.push('Panels: ' + (c.wall + c.door + c.roof + c.half) + ' mesh panels (' + c.half + ' half, ' + c.bespoke + ' bespoke' + (c.bespokeSizes.length ? ': ' + c.bespokeSizes.join(', ') + ' mm wall' : '') + ')' + (c.infill ? ', ' + c.infill + ' timber infill strips' : ''));
+    out.push('Product: ' + PRODUCTS[d.product].label + ' (' + PRODUCTS[d.product].mesh + ')');
+    out.push('Position: ' + POSITIONS[d.position].label);
+    out.push('Building: ' + BUILDINGS[d.building].label);
+    out.push('Size: length ' + d.length + ' × width ' + d.width + ' mm (actual external' + (d.sizeMode === 'bespoke' ? ', bespoke' : '') + ')');
+    if (d.building !== 'window-box') out.push('Door: ' + d.door + ' (75 × 47 jambs and mullion, braced)');
+    out.push('Panels: ' + (c.wall + c.door + c.roof + c.half) + ' mesh panels (' + c.half + ' half, ' + c.bespoke + ' bespoke' + (c.bespokeSizes.length ? ': ' + c.bespokeSizes.join(', ') + ' mm' : '') + ')' + (c.infill ? ', ' + c.infill + ' timber infill strips' : ''));
     optionsFor(d.product, prices).forEach(function (o) {
       var chosen = o.choices.filter(function (ch) { return ch.value === opts[o.key]; })[0] || o.choices[0];
       out.push(o.label + ': ' + chosen.label);
@@ -200,10 +282,15 @@
     return out.join('\n');
   }
 
-  var api = { POSITIONS: POSITIONS, WINDOW_BOX: WINDOW_BOX, normalise: normalise, PANEL: PANEL, MIN_BESPOKE: MIN_BESPOKE, LIMITS: LIMITS, BUILDINGS: BUILDINGS, PRESETS: PRESETS, sizeFit: sizeFit,
-    splitLength: splitLength, clampSize: clampSize, walls: walls, roofRows: roofRows,
-    countPanels: countPanels, perimeterMetres: perimeterMetres, optionsFor: optionsFor,
-    extrasFor: extrasFor, estimate: estimate, heights: heights, specText: specText };
+  var api = {
+    MESH_WIDTH: MESH_WIDTH, TIMBER: TIMBER, EDGE: EDGE, MODULE: MODULE, HALF: HALF, GRID: GRID, MIN_BESPOKE: MIN_BESPOKE,
+    DOOR: DOOR, WALL_PLATE: WALL_PLATE, LIMITS: LIMITS, WINDOW_BOX: WINDOW_BOX, T: T,
+    PRODUCTS: PRODUCTS, BUILDINGS: BUILDINGS, POSITIONS: POSITIONS, STEPS: STEPS,
+    stepToMM: stepToMM, sizeOptions: sizeOptions, clampSize: clampSize, normalise: normalise, dims: dims,
+    splitLength: splitLength, walls: walls, topHeight: topHeight, roofSlopes: roofSlopes, memberPositions: memberPositions,
+    countPanels: countPanels, wallPlateMetres: wallPlateMetres, perimeterMetres: perimeterMetres, sizeFit: sizeFit,
+    optionsFor: optionsFor, extrasFor: extrasFor, estimate: estimate, heights: heights, specText: specText
+  };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DesignerCore = api;
 })(this);

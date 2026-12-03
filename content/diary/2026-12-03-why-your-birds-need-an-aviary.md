@@ -29,7 +29,7 @@ A safety porch lets you step in to feed and clean without birds escaping. Mess, 
 
 Room to fly, a properly sheltered section, strong mesh (at least 16 gauge), a safety porch and a vermin-proof base. Full checklist: [What makes a good catio or aviary?](/what-makes-a-good-catio/)
 
-Every From Sparks aviary is designed around that checklist — try yours in the [3D designer](/design/).
+Every From Sparks aviary is designed around that checklist — try yours in the [building configurator](/configurator/).
 
 ---
 **Sources:** [RSPCA – Giving your bird a good place to live](https://rspca.org.uk/adviceandwelfare/pets/birds/environment) · [Best Friends – Light for birds](https://bestfriends.org/pet-care-resources/light-birds-sunlight-vs-full-spectrum-bulbs) · [Omlet – Aviary design](https://www.omlet.co.uk/guide/finches_and_canaries/aviaries_and_bird_rooms/aviary_design/)

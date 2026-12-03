@@ -1,43 +1,6 @@
 {% extends '_layout.html' %}
-{% set title = 'Design yours' %}
-{% set description = 'Design your own timber catio or aviary in 3D, see the panels it needs and get an estimate.' %}
+{% set title = 'Building configurator' %}
+{% block head %}<meta http-equiv="refresh" content="0; url={{ url('/configurator/') }}"><meta name="robots" content="noindex">{% endblock %}
 {% block content %}
-{% set banner_small = true %}{% set banner_label = 'Design yours' %}
-{% set banner_title = 'Design your catio or aviary in 3D' %}
-{% set banner_intro = 'Build it step by step, like a car configurator: where it goes, the size, mesh, roof and extras, with a live 3D model and price. We work in millimetres and fill the space with standard 1200 mm and 600 mm panels, making a bespoke panel only for an odd measurement.' %}
-{% include 'components/_banner.html' %}
-
-<section class="section designer" data-designer>
-    <div class="container designer__grid">
-        <form class="designer__controls" data-designer-form novalidate>
-            <noscript><p>The designer needs JavaScript. You can still <a href="mailto:{{ site.email }}">email us</a> your measurements.</p></noscript>
-        </form>
-        <div class="designer__stage">
-            <div class="designer__viewer" data-designer-viewer>
-                <p class="designer__loading">Loading the 3D view…</p>
-            </div>
-            <ul class="designer__legend">
-                <li><span class="designer__swatch designer__swatch--standard"></span>Standard panel</li>
-                <li><span class="designer__swatch designer__swatch--bespoke"></span>Bespoke panel</li>
-                <li><span class="designer__swatch designer__swatch--infill"></span>Timber infill (gaps under 300 mm)</li>
-            </ul>
-            <p class="designer__hint">Drag to rotate · scroll or pinch to zoom</p>
-            {% set lead_time_compact = true %}{% include 'components/_lead-time.html' %}
-            <div class="designer__summary" data-designer-summary aria-live="polite"></div>
-        </div>
-    </div>
-</section>
-{% endblock %}
-
-{% block scripts %}
-<script>window.DESIGNER_EMAIL = {{ site.email | dump | safe }}; window.DESIGNER_BASE = {{ base | dump | safe }};  window.DESIGNER_LEAD_WEEKS = {{ site.leadTime.weeks }};</script>
-<script src="{{ url('/dist/js/designer-prices.js') }}"></script>
-<script src="{{ url('/dist/js/designer-core.js') }}"></script>
-<script type="importmap">
-{ "imports": {
-    "three": "{{ url('/dist/vendor/three.module.min.js') }}",
-    "three/addons/controls/OrbitControls.js": "{{ url('/dist/vendor/OrbitControls.js') }}"
-} }
-</script>
-<script type="module" src="{{ url('/dist/js/designer.js') }}"></script>
+<section class="section"><div class="container"><p>The designer is now the <a href="{{ url('/configurator/') }}">building configurator</a>.</p></div></section>
 {% endblock %}
