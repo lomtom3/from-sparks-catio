@@ -69,7 +69,7 @@
       { key: 'nest-box', label: 'Nest boxes', product: 'aviary', kind: 'qty', price: 25, max: 12 },
       { key: 'perches', label: 'Perch sets', product: 'aviary', kind: 'qty', price: 20, max: 8 },
       { key: 'hatch', label: 'Feeding hatch', product: 'aviary', kind: 'check', price: 35 },
-      { key: 'skirt', label: 'Dig-proof mesh skirt (vermin)', product: 'aviary', kind: 'perimeter', price: 8 }
+      { key: 'skirt', label: 'Vermin skirt — mesh round the bottom edge to stop digging (grass or soil)', product: 'aviary', kind: 'perimeter', price: 8 }
     ]
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = prices;

@@ -1,0 +1,111 @@
+{% extends '_layout.html' %}
+{% set title = 'Planning your catio or aviary' %}
+{% set description = 'Twelve questions to answer before you order a catio or aviary: where it goes, which way it faces, size, access, roof, base, planning permission, power and water, looking after it and adding to it later.' %}
+{% block content %}
+{% set banner_small = true %}{% set banner_label = 'Planning guide' %}
+{% set banner_title = 'Planning your catio or aviary' %}
+{% set banner_intro = 'Twelve questions worth answering before you order. Spend ten minutes on them and you\'ll end up with a building that suits your animals, your home and your garden.' %}
+{% include 'components/_banner.html' %}
+
+<section class="section">
+    <div class="container article">
+        <nav class="article__contents" aria-label="On this page">
+            <strong>The questions</strong>
+            <ol>
+                <li><a href="#where">Where should it go?</a></li>
+                <li><a href="#sun">Sun, shade and shelter</a></li>
+                <li><a href="#size">How big?</a></li>
+                <li><a href="#shape">Lean-to, pitched or freestanding?</a></li>
+                <li><a href="#access">How will they get in and out?</a></li>
+                <li><a href="#you">Access for you</a></li>
+                <li><a href="#roof">What kind of roof?</a></li>
+                <li><a href="#base">What will it stand on?</a></li>
+                <li><a href="#planning">Do I need planning permission?</a></li>
+                <li><a href="#services">Power and water</a></li>
+                <li><a href="#care">Looking after it</a></li>
+                <li><a href="#later">Changing your mind later</a></li>
+            </ol>
+        </nav>
+
+        <h2 id="where">1. Where should it go?</h2>
+        <p>For a catio, the best spot is usually right against the house, over a window, door or cat flap, so your cat can come and go as they please. If that's not possible, a freestanding catio can be linked to the house with tunnels.</p>
+        <p>For an aviary, choose a quieter part of the garden, away from busy paths, and away from fences or trees that cats and birds of prey can perch on.</p>
+        <p>Either way, think about the view from inside the house. You'll be looking at it every day.</p>
+
+        <h2 id="sun">2. Sun, shade and shelter</h2>
+        <ul>
+            <li>Aim for <strong>part sun, part shade</strong>. A spot in full midday sun with no cover gets very hot, especially for birds that can't escape it.</li>
+            <li>A covered section of roof, or a solid back and side, gives shelter from rain and wind.</li>
+            <li>Watch where the shadows fall from trees and buildings through the day before you decide.</li>
+        </ul>
+
+        <h2 id="size">3. How big?</h2>
+        <ul>
+            <li><strong>Catios:</strong> more space means more room for shelves, ramps and hiding places. Cats use height as much as floor space. If you have more than one cat, go bigger so everyone has their own spot.</li>
+            <li><strong>Aviaries:</strong> the RSPCA's rule of thumb is that each dimension should be at least four times the wingspan of your largest bird, with more space for each extra bird. Read more in our <a href="{{ url('/what-makes-a-good-catio/') }}">good catio and aviary guide</a>.</li>
+            <li>Allow more room than you think you'll need. It's easier to build it right first time than to extend later.</li>
+            <li>Standard sizes (whole and half panels) are the best value, and the <a href="{{ url('/configurator/') }}">building configurator</a> shows the price as you change the size.</li>
+        </ul>
+
+        <h2 id="shape">4. Lean-to, pitched or freestanding?</h2>
+        <ul>
+            <li><strong>Lean-to:</strong> one slope against the house wall. Simple, compact and easy to connect to the house.</li>
+            <li><strong>Pitched, gable end to the house:</strong> two slopes with the ridge running away from the wall. More headroom down the middle.</li>
+            <li><strong>Freestanding:</strong> pitched or mono-pitch, anywhere in the garden.</li>
+            <li><strong>Corner:</strong> a lean-to tucked between the house and a garden wall or fence, left- or right-hand.</li>
+            <li><strong>Window box:</strong> a small box on a window, for cats in flats or homes with little outside space.</li>
+        </ul>
+        <p>Try each one in the <a href="{{ url('/configurator/') }}">building configurator</a> to see it against a house like yours.</p>
+
+        <h2 id="access">5. How will they get in and out?</h2>
+        <ul>
+            <li>Most catios connect to a window, door or cat flap. We can make the connection and frame it neatly. {{ '[[c:Connection kit details to be confirmed]]' | tbc }}</li>
+            <li>Tunnels (in 1200 mm modules) link a catio to the house or to a second enclosure across the garden.</li>
+            <li>Aviaries benefit from a <strong>safety porch</strong>, a small lobby with a second door, so birds can't escape while you go in.</li>
+        </ul>
+
+        <h2 id="you">6. Access for you</h2>
+        <ul>
+            <li>You'll need to get in to clean, feed and play. Our doors give a {{ '[[c:600 mm]]' | tbc }} wide opening, framed in 3x2 timber with room for a lock.</li>
+            <li>Think about which side the door should be on: away from the house wall and easy to reach from a path.</li>
+            <li>Walk-in buildings are 1800 mm or more at the eaves, so most adults can stand inside.</li>
+        </ul>
+
+        <h2 id="roof">7. What kind of roof?</h2>
+        <ul>
+            <li><strong>All mesh:</strong> the most open, but not waterproof.</li>
+            <li><strong>Part glazed:</strong> polycarbonate over half for a dry corner. A popular middle ground.</li>
+            <li><strong>Polycarbonate or glass all over:</strong> dry underneath and good for aviaries. Watch for heat in full sun, and add shade if needed. Glass takes longer to make.</li>
+        </ul>
+
+        <h2 id="base">8. What will it stand on?</h2>
+        <p>A firm, flat, level base is the single most important thing for a good fit: patio slabs, concrete, sound decking or our timber base frame. We always fit a damp-proof barrier so the timber never touches the base. See our <a href="{{ url('/base-tips/') }}">base tips</a>.</p>
+
+        <h2 id="planning">9. Do I need planning permission?</h2>
+        <p>Often not. In England, garden structures are usually allowed without permission within set height limits, and our standard designs are no more than 2.4 m tall. Listed buildings, conservation areas, national parks and areas of outstanding natural beauty have extra rules, and flats and leasehold homes may need permission from the freeholder. If in doubt, check with your local planning office. There's more in our <a href="{{ url('/guides/') }}">FAQ</a>. {{ '[[c:To be checked: whether a catio fixed to the house counts as an extension]]' | tbc }}</p>
+
+        <h2 id="services">10. Power and water</h2>
+        <ul>
+            <li>Catios don't need either.</li>
+            <li>For aviaries, a garden tap nearby makes cleaning and water bowls much easier.</li>
+            <li>If you want lighting or heating, any electrics outdoors must be fully weatherproof and fitted by a qualified electrician. {{ '[[c:We don\'t fit electrics ourselves]]' | tbc }}</li>
+        </ul>
+
+        <h2 id="care">11. Looking after it</h2>
+        <ul>
+            <li>Timber is natural and needs a little care: check the fixings and mesh a couple of times a year, and keep the roof clear of leaves.</li>
+            <li>Re-treat or repaint the timber every {{ '[[c:1–2 years]]' | tbc }} to keep it looking good. Cedar and larch can be left to weather to silver.</li>
+            <li>Stainless steel staples and screws mean no rust streaks.</li>
+        </ul>
+
+        <h2 id="later">12. Changing your mind later</h2>
+        <p>Every building is made from panels that bolt together, so it can grow with you. Add a tunnel, a second enclosure, a covered roof section, shelves or a safety porch later. Moving house? It can be taken apart and rebuilt. Just ask us.</p>
+
+        <p><a class="button" href="{{ url('/configurator/') }}">Start in the building configurator</a> <a class="button button--outline" style="color:#7a4f27" href="{{ url('/contact/') }}">Ask us a question</a></p>
+    </div>
+</section>
+
+{% set cta_heading = 'Want a hand planning yours?' %}
+{% set cta_text = 'Send us photos of the space and we\'ll suggest what would work.' %}
+{% include 'components/_cta.html' %}
+{% endblock %}
