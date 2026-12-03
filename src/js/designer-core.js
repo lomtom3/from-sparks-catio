@@ -9,15 +9,15 @@
     'freestanding': { label: 'Mono-pitch (freestanding)', back: true }
   };
 
-  // One-click sizes, in feet (approx. mm on our 600 mm grid). Width = long side, depth = short side.
+  // One-click sizes. We work in millimetres; feet shown as the approximate conversion. Width = long side, depth = short side.
   var PRESETS = [
-    { label: '6 × 4 ft', width: 1200, depth: 1800 },
-    { label: '6 × 6 ft', width: 1800, depth: 1800 },
-    { label: '6 × 8 ft', width: 2400, depth: 1800 },
-    { label: '6 × 10 ft', width: 3000, depth: 1800 },
-    { label: '6 × 12 ft', width: 3600, depth: 1800 },
-    { label: '8 × 8 ft', width: 2400, depth: 2400 },
-    { label: '8 × 12 ft', width: 3600, depth: 2400 }
+    { label: '1200 × 1800 mm', feet: '6 × 4 ft', width: 1200, depth: 1800 },
+    { label: '1800 × 1800 mm', feet: '6 × 6 ft', width: 1800, depth: 1800 },
+    { label: '2400 × 1800 mm', feet: '6 × 8 ft', width: 2400, depth: 1800 },
+    { label: '3000 × 1800 mm', feet: '6 × 10 ft', width: 3000, depth: 1800 },
+    { label: '3600 × 1800 mm', feet: '6 × 12 ft', width: 3600, depth: 1800 },
+    { label: '2400 × 2400 mm', feet: '8 × 8 ft', width: 2400, depth: 2400 },
+    { label: '3600 × 2400 mm', feet: '8 × 12 ft', width: 3600, depth: 2400 }
   ];
 
   // standard = whole 1200 panels; half = uses a 600 half panel; bespoke = made-to-measure panel or infill
@@ -33,9 +33,10 @@
     var whole = Math.floor(length / PANEL);
     var rem = length - whole * PANEL;
     for (var i = 0; i < whole; i++) pieces.push({ type: 'standard', width: PANEL });
-    if (rem >= MIN_BESPOKE) pieces.push({ type: 'bespoke', width: rem });
+    if (rem === PANEL / 2) pieces.push({ type: 'half', width: rem });
+    else if (rem >= MIN_BESPOKE) pieces.push({ type: 'bespoke', width: rem });
     else if (rem > 0) {
-      if (pieces.length === 0) pieces.push({ type: 'bespoke', width: rem });
+      if (pieces.length === 0) pieces.push({ type: rem === PANEL / 2 ? 'half' : 'bespoke', width: rem });
       else pieces.push({ type: 'infill', width: rem });
     }
     return { length: length, pieces: pieces };
@@ -64,13 +65,14 @@
   }
 
   function countPanels(d) {
-    var c = { wall: 0, door: 0, roof: 0, infill: 0, bespoke: 0, bespokeSizes: [], infillSizes: [] };
+    var c = { wall: 0, door: 0, roof: 0, half: 0, infill: 0, bespoke: 0, bespokeSizes: [], infillSizes: [] };
     var doorPlaced = false;
     walls(d).forEach(function (wall) {
       wall.split.pieces.forEach(function (p) {
         if (p.type === 'infill') { c.infill++; c.infillSizes.push(p.width); return; }
         if (p.type === 'bespoke') { c.bespoke++; c.bespokeSizes.push(p.width); }
         if (!doorPlaced && wall.side === (d.door || 'front') && p.width >= 600) { c.door++; doorPlaced = true; }
+        else if (p.type === 'half') c.half++;
         else c.wall++;
       });
     });
@@ -79,8 +81,9 @@
       w.pieces.forEach(function (wp) {
         row.pieces.forEach(function (rp) {
           if (wp.type === 'infill' || rp.type === 'infill') { c.infill++; return; }
-          if (wp.type === 'bespoke' || rp.type === 'bespoke') { c.bespoke++; }
-          c.roof++;
+          if (wp.type === 'bespoke' || rp.type === 'bespoke') { c.bespoke++; c.roof++; }
+          else if (wp.type === 'half' || rp.type === 'half') c.half++;
+          else c.roof++;
         });
       });
     });
@@ -105,9 +108,9 @@
     var c = countPanels(d);
     var p = prices.panels;
     var lines = [];
-    var meshPanels = c.wall + c.door + c.roof;
-    var panelTotal = c.wall * p.wall + c.door * p.door + c.roof * p.roof + c.infill * p.infill;
-    lines.push({ key: 'panels', label: 'Panels (' + meshPanels + ' mesh panels' + (c.infill ? ', ' + c.infill + ' timber infill' : '') + ')', amount: panelTotal });
+    var meshPanels = c.wall + c.door + c.roof + c.half;
+    var panelTotal = c.wall * p.wall + c.door * p.door + c.roof * p.roof + c.half * (p.half || p.wall) + c.infill * p.infill;
+    lines.push({ key: 'panels', label: 'Panels (' + meshPanels + ' mesh panels' + (c.half ? ', ' + c.half + ' of them 600 mm half panels' : '') + (c.infill ? ', ' + c.infill + ' timber infill' : '') + ')', amount: panelTotal });
     lines.push({ key: 'basic', label: 'Basic cost (design, admin and consumables)', amount: prices.basic });
     lines.push({ key: 'fitting', label: 'Delivery and fitting', amount: prices.fitting.base + prices.fitting.perPanel * (meshPanels + c.infill) });
 
@@ -152,7 +155,7 @@
     out.push('Building type: ' + BUILDINGS[d.building].label);
     out.push('Size: ' + d.width + ' × ' + d.depth + ' mm (' + heights(d.building) + ')');
     out.push('Door: ' + (d.door || 'front'));
-    out.push('Panels: ' + (c.wall + c.door + c.roof) + ' mesh panels (' + c.bespoke + ' bespoke' + (c.bespokeSizes.length ? ': ' + c.bespokeSizes.join(', ') + ' mm wall' : '') + ')' + (c.infill ? ', ' + c.infill + ' timber infill strips' : ''));
+    out.push('Panels: ' + (c.wall + c.door + c.roof + c.half) + ' mesh panels (' + c.half + ' half, ' + c.bespoke + ' bespoke' + (c.bespokeSizes.length ? ': ' + c.bespokeSizes.join(', ') + ' mm wall' : '') + ')' + (c.infill ? ', ' + c.infill + ' timber infill strips' : ''));
     optionsFor(d.product, prices).forEach(function (o) {
       var chosen = o.choices.filter(function (ch) { return ch.value === opts[o.key]; })[0] || o.choices[0];
       out.push(o.label + ': ' + chosen.label);

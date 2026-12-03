@@ -8,11 +8,12 @@
     confirmed: false,
     currency: '£',
 
-    // Every mesh panel is charged at the full-panel price, bespoke or not.
+    // Every mesh panel is charged at the full-panel price, bespoke or not — except 600 mm half panels.
     panels: {
       wall: 120,     // standard or bespoke wall panel
       door: 180,     // door panel (replaces one wall panel)
       roof: 120,     // standard or bespoke roof panel
+      half: 80,      // 600 mm half panel (wall or roof) — a standard size, cheaper than bespoke
       infill: 45     // solid timber strip for gaps under 300 mm
     },
     basic: 150,                          // design, admin and consumables per job

@@ -15,8 +15,9 @@ test('splitLength: remainder < 300 becomes a timber infill strip', () => {
   const s = core.splitLength(2500);
   assert.deepStrictEqual(s.pieces.map(p => [p.type, p.width]), [['standard', 1200], ['standard', 1200], ['infill', 100]]);
 });
-test('splitLength: short side is a single bespoke panel', () => {
-  assert.deepStrictEqual(core.splitLength(600).pieces.map(p => [p.type, p.width]), [['bespoke', 600]]);
+test('splitLength: a 600 remainder is a standard half panel', () => {
+  assert.deepStrictEqual(core.splitLength(600).pieces.map(p => [p.type, p.width]), [['half', 600]]);
+  assert.deepStrictEqual(core.splitLength(3000).pieces.map(p => p.type), ['standard', 'standard', 'half']);
 });
 test('clampSize keeps sizes in range and rounds to 10 mm', () => {
   assert.strictEqual(core.clampSize(200, 'width'), 600);
@@ -78,6 +79,23 @@ test('sizeFit: anything else is bespoke', () => {
   assert.strictEqual(core.sizeFit({ width: 2000, depth: 1800 }), 'bespoke');
 });
 test('PRESETS: 6x8 ft is 2400 wide by 1800 deep', () => {
-  const p = core.PRESETS.filter(x => x.label === '6 × 8 ft')[0];
+  const p = core.PRESETS.filter(x => x.feet === '6 × 8 ft')[0];
   assert.deepStrictEqual([p.width, p.depth], [2400, 1800]);
+});
+
+test('countPanels: half panels are counted, not bespoke', () => {
+  const c = core.countPanels({ building: 'lean-to', width: 3000, depth: 1200, door: 'front' });
+  assert.strictEqual(c.bespoke, 0);
+  assert.ok(c.half > 0);
+});
+test('estimate: half panels use the half price', () => {
+  const prices = { panels: { wall: 100, door: 150, roof: 100, half: 70, infill: 40 }, basic: 0, fitting: { base: 0, perPanel: 0 }, options: [], extras: [] };
+  const e = core.estimate({ building: 'lean-to', product: 'catio', width: 600, depth: 1200, door: 'side' }, prices);
+  const c = core.countPanels({ building: 'lean-to', width: 600, depth: 1200, door: 'side' });
+  const expected = c.wall * 100 + c.door * 150 + c.roof * 100 + c.half * 70 + c.infill * 40;
+  assert.strictEqual(e.lines[0].amount, expected);
+  assert.ok(c.half > 0);
+});
+test('PRESETS: labels are metric first', () => {
+  assert.match(core.PRESETS[2].label, /^2400 × 1800 mm/);
 });

@@ -10,6 +10,7 @@ Read this before every task. It holds the design that was approved on 2026-12-02
 3. When there's a choice, give 2-4 numbered options with a recommendation.
 4. Keep verified, uncertain and suggested content clearly separate.
 5. Before any push, give a git commit **summary** and **description**.
+9. We work in metric: all sizes in millimetres. If the owner gives feet/inches, convert to mm on the 600 mm grid and show feet only as the conversion in brackets.
 6. Nothing is ever deleted. Replaced files move to `_superseded/` (in the main business folder, and in Drive).
 7. Code organisation follows the owner's eddieandmatt project (read only - never edit it).
 8. The business plan never goes on the website. It lives in `../01-business-plan/`.

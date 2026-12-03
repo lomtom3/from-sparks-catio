@@ -36,7 +36,7 @@ function renderForm() {
     <label class="designer__field">Width (mm)<input type="number" name="width" min="${L.width[0]}" max="${L.width[1]}" step="50" value="${state.width}"></label>
     <label class="designer__field">Depth (mm)<input type="number" name="depth" min="${L.depth[0]}" max="${L.depth[1]}" step="50" value="${state.depth}"></label>
   </div>
-  <div class="designer__presets" aria-label="Quick sizes">${core.PRESETS.map(p => `<button type="button" class="designer__preset${p.width === state.width && p.depth === state.depth ? ' is-active' : ''}" data-preset="${p.width}x${p.depth}" title="${p.width} × ${p.depth} mm">${esc(p.label)}</button>`).join('')}</div>
+  <div class="designer__presets" aria-label="Quick sizes">${core.PRESETS.map(p => `<button type="button" class="designer__preset${p.width === state.width && p.depth === state.depth ? ' is-active' : ''}" data-preset="${p.width}x${p.depth}" title="about ${esc(p.feet)}">${esc(p.label)} <small>(${esc(p.feet)})</small></button>`).join('')}</div>
   <p class="designer__fit" data-fit></p>
   <p class="designer__note">${esc(core.heights(state.building))}. Width ${L.width[0]}–${L.width[1]} mm, depth ${L.depth[0]}–${L.depth[1]} mm.</p>`;
   html += radioGroup('door', 'Door position', [{ value: 'front', label: 'Front' }, { value: 'left', label: 'Left side' }, { value: 'right', label: 'Right side' }], state.door);
@@ -106,7 +106,7 @@ function renderSummary() {
   const tbc = prices.confirmed ? '' : ' tbc';
   const sides = core.walls(state).map(w => {
     const label = { front: 'Front', back: 'Back', left: 'Left side', right: 'Right side' }[w.side];
-    return `<li><strong>${label}:</strong> ${w.split.pieces.map(p => p.type === 'standard' ? '1200' : `<span class="designer__tag designer__tag--${p.type}">${p.width}${p.type === 'infill' ? ' timber' : ''}</span>`).join(' + ')} mm</li>`;
+    return `<li><strong>${label}:</strong> ${w.split.pieces.map(p => (p.type === 'standard' || p.type === 'half') ? String(p.width) : `<span class="designer__tag designer__tag--${p.type}">${p.width}${p.type === 'infill' ? ' timber' : ''}</span>`).join(' + ')} mm</li>`;
   }).join('');
   const body = core.specText(state, est, prices);
   const mail = `mailto:${window.DESIGNER_EMAIL}?subject=${encodeURIComponent('My ' + state.product + ' design')}&body=${encodeURIComponent(body + '\n\nMy name:\nMy postcode:\nPhotos of the space: (please attach)\n')}`;
@@ -114,7 +114,7 @@ function renderSummary() {
     <h2>Your design</h2>
     <p>${esc(core.BUILDINGS[state.building].label)} ${esc(state.product)}, ${state.width} × ${state.depth} mm · ${esc(core.heights(state.building))}</p>
     <ul class="designer__sides">${sides}</ul>
-    <p><strong>${c.wall + c.door + c.roof}</strong> mesh panels, of which <strong>${c.bespoke}</strong> bespoke${c.infill ? `, plus <strong>${c.infill}</strong> timber infill strip${c.infill > 1 ? 's' : ''}` : ''}.</p>
+    <p><strong>${c.wall + c.door + c.roof + c.half}</strong> mesh panels, of which <strong>${c.half}</strong> are 600 mm half panels and <strong>${c.bespoke}</strong> bespoke${c.infill ? `, plus <strong>${c.infill}</strong> timber infill strip${c.infill > 1 ? 's' : ''}` : ''}.</p>
     <table class="designer__estimate">
       <tbody>${est.lines.map(l => `<tr><td>${esc(l.label)}</td><td><span class="${tbc}">${money(l.amount)}</span></td></tr>`).join('')}</tbody>
       <tfoot><tr><th>Estimated total</th><th><span class="${tbc}">${money(est.total)}</span></th></tr></tfoot>
@@ -128,7 +128,7 @@ function renderSummary() {
 let renderer, scene, camera, controls, model;
 const M = 0.001; // mm -> metres
 const BEAM = 0.047;
-const COLORS = { standard: 0xb07a45, bespoke: 0xd9622b, infill: 0x8c5a2b, door: 0x7a4f27 };
+const COLORS = { standard: 0xb07a45, half: 0xb07a45, bespoke: 0xd9622b, infill: 0x8c5a2b, door: 0x7a4f27 };
 
 function meshTexture() {
   const c = document.createElement('canvas'); c.width = c.height = 64;
@@ -330,8 +330,8 @@ function render3D() {
 
 const FIT_TEXT = {
   standard: 'Standard size: whole 1200 mm panels, the least waste and best value.',
-  half: 'Good size: uses a 600 mm half panel alongside the 1200 mm panels.',
-  bespoke: 'Made to measure: includes a bespoke panel or timber strip (shown in orange). Multiples of 1200 mm are best value.'
+  half: 'Standard size: uses 600 mm half panels alongside the 1200 mm panels — no waste.',
+  bespoke: 'Made to measure: includes a bespoke panel or timber strip (shown in orange). Sizes in steps of 600 mm are best value.'
 };
 function renderFit() {
   const el = form.querySelector('[data-fit]');
